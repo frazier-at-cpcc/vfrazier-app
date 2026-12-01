@@ -137,7 +137,9 @@ Key schema notes (see `content.config.ts` for the authoritative list):
 non-repost posts to `src/content/linkedin-posts/` with each post's first image in
 `src/assets/linkedin/`, then commits to `main`. A failed run changes nothing. With no posts,
 `HomeLinkedIn.astro` renders nothing. The cookie expires periodically; a "not signed in"
-failure means the secret needs replacing.
+failure means the secret needs replacing. To remove the section by hand, delete the JSON files
+and their images together; if a build then fails with `ImageNotFound`, clear the stale content
+cache (`rm -rf .astro node_modules/.astro`).
 
 Empty collections render fallback empty-state UI — the site never blank-errors on
 missing content. When adding content, mirror the shape of an existing sibling file.
