@@ -22,7 +22,7 @@ const career = (await getCollection('career')).sort((a, b) => a.data.order - b.d
           <a href="/cv.pdf" class="cv-btn ghost">Download PDF</a>
         </div>
       </div>
-      {/* The source headshot is 300px wide; show it at native size, never upscaled. */}
+      {/* Shown at 300px; the source headshot is 540x810. */}
       <div class="photo">
         <Image src={headshot} alt="Dr. Frazier A. Smith" widths={[300]} sizes="300px" />
       </div>

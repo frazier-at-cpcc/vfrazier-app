@@ -102,8 +102,8 @@ in `tokens.css`, so every page (including the standalone resource pages) still r
   violet section labels.
 - **Standalone resource pages** (`src/pages/resources/*.astro`) only inherit tokens; they
   were not redesigned.
-- **Headshot resolution.** The source is 300×450, so the collage is sized to show it at
-  native size. A higher-resolution headshot would let the collage scale up on wide screens.
+- **Headshot resolution.** The source is 540×810 and is shown at 300×450. The `<Image>` calls
+  still request a single 300px width, so adding a 600px width would sharpen it on high-density screens.
 
 ## 7. Incidental fixes
 
