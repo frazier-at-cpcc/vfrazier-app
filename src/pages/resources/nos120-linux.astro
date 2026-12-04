@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Linux Administration Course Materials - Frazier Smith"
+  description="Slides, worksheets, and lab handouts from NOS-120, an introductory Linux course on Red Hat Enterprise Linux 10."
+  current="resources"
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Resource · Course Materials</span>
+      <h1>Linux Administration.</h1>
+      <p class="lede">Slides, worksheets, and lab handouts from NOS-120, an introductory Linux course that uses Red Hat Enterprise Linux 10. Every file is a PDF.</p>
+    </div>
+  </header>
+
+  <article class="container body">
+    <section class="last">
+      <h2>Materials by topic</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Topic</th><th>Materials</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Introduction to Red Hat Enterprise Linux</td><td class="materials"><a href="/nos120-linux/introduction-to-rhel-slides.pdf" aria-label="Introduction to Red Hat Enterprise Linux: slides (PDF)">Slides</a> · <a href="/nos120-linux/rhel-innovation-pipeline-slides.pdf" aria-label="Introduction to Red Hat Enterprise Linux: slides, how RHEL is developed (PDF)">Slides: how RHEL is developed</a></td></tr>
+            <tr><td>The command line</td><td class="materials"><a href="/nos120-linux/accessing-the-command-line-slides.pdf" aria-label="The command line: slides (PDF)">Slides</a></td></tr>
+            <tr><td>Local documentation</td><td class="materials"><a href="/nos120-linux/getting-help-slides.pdf" aria-label="Local documentation: slides (PDF)">Slides</a></td></tr>
+            <tr><td>File management</td><td class="materials"><a href="/nos120-linux/managing-files-slides.pdf" aria-label="File management: slides (PDF)">Slides</a></td></tr>
+            <tr><td>Text editing with nano and vi</td><td class="materials"><a href="/nos120-linux/editing-text-in-the-shell-slides.pdf" aria-label="Text editing with nano and vi: slides (PDF)">Slides</a></td></tr>
+            <tr><td>Shell variables, startup files, and Vim</td><td class="materials"><a href="/nos120-linux/shell-environment-and-vim-slides.pdf" aria-label="Shell variables, startup files, and Vim: slides (PDF)">Slides</a></td></tr>
+            <tr><td>Output redirection</td><td class="materials"><a href="/nos120-linux/redirecting-output-and-errors-slides.pdf" aria-label="Output redirection: slides (PDF)">Slides</a> · <a href="/nos120-linux/redirection-worksheet.pdf" aria-label="Output redirection: worksheet (PDF)">Worksheet</a></td></tr>
+            <tr><td>Pipelines</td><td class="materials"><a href="/nos120-linux/constructing-pipelines-slides.pdf" aria-label="Pipelines: slides (PDF)">Slides</a> · <a href="/nos120-linux/pipelines-worksheet.pdf" aria-label="Pipelines: worksheet (PDF)">Worksheet</a></td></tr>
+            <tr><td>Users, groups, and sudo</td><td class="materials"><a href="/nos120-linux/users-and-groups-slides.pdf" aria-label="Users, groups, and sudo: slides (PDF)">Slides</a> · <a href="/nos120-linux/user-accounts-worksheet.pdf" aria-label="Users, groups, and sudo: worksheet (PDF)">Worksheet</a></td></tr>
+            <tr><td>File permissions</td><td class="materials"><a href="/nos120-linux/file-permissions-slides.pdf" aria-label="File permissions: slides (PDF)">Slides</a> · <a href="/nos120-linux/file-permissions-worksheet.pdf" aria-label="File permissions: worksheet (PDF)">Worksheet</a></td></tr>
+            <tr><td>Software packages with RPM and DNF</td><td class="materials"><a href="/nos120-linux/rpm-and-dnf-slides.pdf" aria-label="Software packages with RPM and DNF: slides (PDF)">Slides</a> · <a href="/nos120-linux/rpm-and-dnf-lab-handout.pdf" aria-label="Software packages with RPM and DNF: lab handout (PDF)">Lab handout</a></td></tr>
+            <tr><td>Software repositories</td><td class="materials"><a href="/nos120-linux/configuring-repositories-slides.pdf" aria-label="Software repositories: slides (PDF)">Slides</a> · <a href="/nos120-linux/configuring-repositories-lab-handout.pdf" aria-label="Software repositories: lab handout (PDF)">Lab handout</a></td></tr>
+            <tr><td>Applications with Flatpak</td><td class="materials"><a href="/nos120-linux/flatpak-slides.pdf" aria-label="Applications with Flatpak: slides (PDF)">Slides</a> · <a href="/nos120-linux/flatpak-lab-handout.pdf" aria-label="Applications with Flatpak: lab handout (PDF)">Lab handout</a></td></tr>
+            <tr><td>File systems and mounting by UUID</td><td class="materials"><a href="/nos120-linux/file-systems-and-uuid-mounting-slides.pdf" aria-label="File systems and mounting by UUID: slides (PDF)">Slides</a> · <a href="/nos120-linux/file-systems-and-uuid-mounting-lab-handout.pdf" aria-label="File systems and mounting by UUID: lab handout (PDF)">Lab handout</a></td></tr>
+            <tr><td>File searches and safe unmounting</td><td class="materials"><a href="/nos120-linux/locating-files-and-unmounting-slides.pdf" aria-label="File searches and safe unmounting: slides (PDF)">Slides</a> · <a href="/nos120-linux/locating-files-and-unmounting-lab-handout.pdf" aria-label="File searches and safe unmounting: lab handout (PDF)">Lab handout</a></td></tr>
+            <tr><td>Jobs and signals</td><td class="materials"><a href="/nos120-linux/jobs-and-signals-slides.pdf" aria-label="Jobs and signals: slides (PDF)">Slides</a> · <a href="/nos120-linux/jobs-worksheet.pdf" aria-label="Jobs and signals: worksheet (PDF)">Worksheet</a></td></tr>
+            <tr><td>Services with systemd</td><td class="materials"><a href="/nos120-linux/services-with-systemd-slides.pdf" aria-label="Services with systemd: slides (PDF)">Slides</a> · <a href="/nos120-linux/services-worksheet.pdf" aria-label="Services with systemd: worksheet (PDF)">Worksheet</a></td></tr>
+            <tr><td>Networking</td><td class="materials"><a href="/nos120-linux/networking-slides.pdf" aria-label="Networking: slides (PDF)">Slides</a> · <a href="/nos120-linux/networking-worksheet.pdf" aria-label="Networking: worksheet (PDF)">Worksheet</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .container { max-width: 880px; margin: 0 auto; padding-left: var(--space-page-x); padding-right: var(--space-page-x); }
+  .page-header { padding: 70px 0 40px; border-bottom: 2px solid var(--ink); }
+  .kicker { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; font-weight: 800; background: var(--ink); color: var(--page); padding: 4px 10px; border-radius: 4px; }
+  h1 { font-size: 52px; line-height: 1; margin: 18px 0 18px; font-weight: 800; letter-spacing: -.035em; }
+  .lede { font-size: 17px; line-height: 1.55; max-width: 70ch; color: var(--ink-2); }
+
+  .body { padding-top: 40px; padding-bottom: 80px; }
+  section { margin-bottom: 44px; }
+  section.last { margin-bottom: 0; }
+  h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 14px; }
+  p { font-size: 16px; line-height: 1.65; color: var(--ink-2); margin-bottom: 12px; max-width: 75ch; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius-md); font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--ink); vertical-align: top; line-height: 1.5; }
+  th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  tbody tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 700; }
+  td.materials a { font-weight: 700; white-space: nowrap; }
+
+  @media (max-width: 720px) { h1 { font-size: 36px; } }
+</style>

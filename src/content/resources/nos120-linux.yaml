@@ -1,0 +1,11 @@
+title: 'Linux Administration Course Materials (NOS-120)'
+description: >-
+  Slides, worksheets, and lab handouts from NOS-120, an introductory Linux
+  course on Red Hat Enterprise Linux 10. The 31 PDFs cover the command line,
+  text editing, redirection, users, permissions, software packages, file
+  systems, processes, services, and networking.
+url: https://vfrazier.app/resources/nos120-linux
+urlLabel: 'Browse the materials'
+kind: Study Guide
+audience: Linux students and instructors
+order: 9
