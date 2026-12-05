@@ -124,4 +124,17 @@ const resources = defineCollection({
   }),
 });
 
-export const collections = { posts, speakingTopics, testimonials, talksGiven, courses, press, career, resources };
+// Written by scripts/fetch-linkedin.mjs (scheduled GitHub Action), not by hand.
+const linkedinPosts = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/linkedin-posts' }),
+  schema: ({ image }) =>
+    z.object({
+      url: z.string().url(),
+      date: z.coerce.date(),
+      text: z.string(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+    }),
+});
+
+export const collections = { posts, speakingTopics, testimonials, talksGiven, courses, press, career, resources, linkedinPosts };
