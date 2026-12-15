@@ -1,0 +1,12 @@
+title: 'Proxmox VE 9 Workshop Slides (NITIC)'
+description: >-
+  Slide decks from my three-day NITIC workshop on Proxmox VE 9.2 and Proxmox
+  Backup Server 4.2. The 20 PDFs cover architecture, repositories,
+  installation, the web interface, users and permissions, virtual machines and
+  containers, storage, backups, networking, the command line, clustering, and
+  high availability.
+url: https://vfrazier.app/resources/nitic-proxmox
+urlLabel: 'Browse the slides'
+kind: Study Guide
+audience: IT faculty and Proxmox VE students
+order: 3.6
