@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Proxmox VE 9 Workshop Slides (NITIC) - Frazier Smith"
+  description="Slide decks from my three-day NITIC workshop on Proxmox VE 9.2 and Proxmox Backup Server 4.2."
+  current="resources"
+>
+  <header class="page-header">
+    <div class="container">
+      <span class="kicker">Resource · Course Materials</span>
+      <h1>Proxmox VE 9 Workshop.</h1>
+      <p class="lede">Slide decks from my three-day NITIC workshop on Proxmox VE 9.2 and Proxmox Backup Server 4.2, from installation through a three-node cluster with high availability. Each deck pairs with a lab from the NDG NETLAB+ course Proxmox VE 9: Setup and Management. Every file is a PDF.</p>
+    </div>
+  </header>
+
+  <article class="container body">
+    <section class="last">
+      <h2>Slides by module</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Module</th><th>Slides</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Start Here</td><td class="materials"><a href="/nitic-proxmox/welcome-and-overview.pdf" aria-label="Welcome and Overview (PDF)">Welcome and Overview</a> · <a href="/nitic-proxmox/course-trailer.pdf" aria-label="Course Trailer: Learn Proxmox VE 9 (PDF)">Course Trailer: Learn Proxmox VE 9</a></td></tr>
+            <tr><td>Day 1, Module 1: Introduction and Architecture</td><td class="materials"><a href="/nitic-proxmox/architecture-tour.pdf" aria-label="What Is Proxmox VE? An Architecture Tour (PDF)">What Is Proxmox VE? An Architecture Tour</a></td></tr>
+            <tr><td>Day 1, Module 2: Subscriptions and Repositories</td><td class="materials"><a href="/nitic-proxmox/subscriptions-repositories.pdf" aria-label="Subscriptions and Repositories: Fixing Your First Apt Update (PDF)">Subscriptions and Repositories: Fixing Your First Apt Update</a></td></tr>
+            <tr><td>Day 1, Module 3: Installation</td><td class="materials"><a href="/nitic-proxmox/installing-proxmox-ve.pdf" aria-label="Installing Proxmox VE 9 Step by Step (PDF)">Installing Proxmox VE 9 Step by Step</a></td></tr>
+            <tr><td>Day 1, Module 4: GUI Navigation</td><td class="materials"><a href="/nitic-proxmox/web-interface-tour.pdf" aria-label="Touring the Proxmox VE Web Interface (PDF)">Touring the Proxmox VE Web Interface</a></td></tr>
+            <tr><td>Day 2, Module 5: Users, VMs, and Containers</td><td class="materials"><a href="/nitic-proxmox/users-permissions.pdf" aria-label="Users, Groups, Pools, and Permissions (PDF)">Users, Groups, Pools, and Permissions</a> · <a href="/nitic-proxmox/first-virtual-machine.pdf" aria-label="Creating Your First Virtual Machine (PDF)">Creating Your First Virtual Machine</a> · <a href="/nitic-proxmox/linux-containers.pdf" aria-label="Linux Containers With LXC (PDF)">Linux Containers With LXC</a> · <a href="/nitic-proxmox/modifying-vms-containers.pdf" aria-label="Changing VMs and Containers: Hot-Plug, Resize, and Snapshots (PDF)">Changing VMs and Containers: Hot-Plug, Resize, and Snapshots</a> · <a href="/nitic-proxmox/templates-clones-cloud-init.pdf" aria-label="Templates, Clones, and Cloud-Init (PDF)">Templates, Clones, and Cloud-Init</a></td></tr>
+            <tr><td>Day 2, Module 6: Local and Networked Storage</td><td class="materials"><a href="/nitic-proxmox/local-storage.pdf" aria-label="Local Storage: LVM-Thin, ZFS, and Directories (PDF)">Local Storage: LVM-Thin, ZFS, and Directories</a> · <a href="/nitic-proxmox/networked-storage.pdf" aria-label="Networked Storage: NFS and Moving Disks Live (PDF)">Networked Storage: NFS and Moving Disks Live</a></td></tr>
+            <tr><td>Day 2, Module 7: Backup and Proxmox Backup Server</td><td class="materials"><a href="/nitic-proxmox/vzdump-backups.pdf" aria-label="Built-In Backups With Vzdump (PDF)">Built-In Backups With Vzdump</a> · <a href="/nitic-proxmox/proxmox-backup-server.pdf" aria-label="Proxmox Backup Server: Datastores, Backups, and Restores (PDF)">Proxmox Backup Server: Datastores, Backups, and Restores</a></td></tr>
+            <tr><td>Day 3, Module 8: Virtual Networking</td><td class="materials"><a href="/nitic-proxmox/bridges-bonds-vlans.pdf" aria-label="Linux Bridges, Bonds, and VLANs (PDF)">Linux Bridges, Bonds, and VLANs</a> · <a href="/nitic-proxmox/sdn-firewall.pdf" aria-label="SDN and the Proxmox Firewall (PDF)">SDN and the Proxmox Firewall</a></td></tr>
+            <tr><td>Day 3, Command Line Recap</td><td class="materials"><a href="/nitic-proxmox/command-line.pdf" aria-label="The Command Line: qm, pct, pvesm, and pvesh (PDF)">The Command Line: qm, pct, pvesm, and pvesh</a></td></tr>
+            <tr><td>Day 3, Module 9: Clusters and High Availability</td><td class="materials"><a href="/nitic-proxmox/three-node-cluster.pdf" aria-label="Building a Three-Node Cluster (PDF)">Building a Three-Node Cluster</a> · <a href="/nitic-proxmox/high-availability.pdf" aria-label="High Availability and a Live Failover (PDF)">High Availability and a Live Failover</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .container { max-width: 880px; margin: 0 auto; padding-left: var(--space-page-x); padding-right: var(--space-page-x); }
+  .page-header { padding: 70px 0 40px; border-bottom: 2px solid var(--ink); }
+  .kicker { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; font-weight: 800; background: var(--ink); color: var(--page); padding: 4px 10px; border-radius: 4px; }
+  h1 { font-size: 52px; line-height: 1; margin: 18px 0 18px; font-weight: 800; letter-spacing: -.035em; }
+  .lede { font-size: 17px; line-height: 1.55; max-width: 70ch; color: var(--ink-2); }
+
+  .body { padding-top: 40px; padding-bottom: 80px; }
+  section { margin-bottom: 44px; }
+  section.last { margin-bottom: 0; }
+  h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 14px; }
+  p { font-size: 16px; line-height: 1.65; color: var(--ink-2); margin-bottom: 12px; max-width: 75ch; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius-md); font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--ink); vertical-align: top; line-height: 1.5; }
+  th { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  tbody tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 700; }
+  td.materials a { font-weight: 700; }
+
+  @media (max-width: 720px) { h1 { font-size: 36px; } }
+</style>
