@@ -109,7 +109,10 @@ const career = (await getCollection('career')).sort((a, b) => a.data.order - b.d
   .container { max-width: var(--container-max); margin: 0 auto; padding-left: var(--space-page-x); padding-right: var(--space-page-x); }
 
   /* Header: sun band, photo sits flush on the band's bottom edge */
-  .page-header { padding: 64px 0 0; }
+  /* The band art sits in the gutter to the right of the photo, so it is sized to that gutter
+     and hidden where the gutter is too narrow to hold it. */
+  .page-header { padding: 64px 0 0; --arc: min(280px, calc(50vw - 528px)); }
+  @media (max-width: 1215px) { .page-header { --arc: 0px; } }
   .hdr { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: end; }
   .hdr-text { align-self: center; padding-bottom: 64px; }
   h1 { font-size: 56px; line-height: 1.02; margin: 18px 0 18px; font-weight: 900; letter-spacing: -.025em; }
@@ -237,7 +240,7 @@ const career = (await getCollection('career')).sort((a, b) => a.data.order - b.d
     .story { grid-template-columns: minmax(0, 1fr) 280px; gap: 36px; }
   }
   @media (max-width: 860px) {
-    .page-header { padding-top: 44px; }
+    .page-header { padding-top: 44px; --arc: 72px; }
     .hdr { grid-template-columns: 1fr; gap: 0; }
     .hdr-text { padding-bottom: 36px; }
     h1 { font-size: 40px; }

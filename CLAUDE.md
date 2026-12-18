@@ -149,6 +149,8 @@ full rules, palette, and contrast table are in
   teaching `--teal #3ccfa9`, research/about `--sun #ffd60a`; neutrals `--ink #15110d` and
   `--paper #f6f1e8`. `BaseLayout` sets `data-identity` on `<body>` from the nav key, and
   `.cb-band` page headers take their color from it.
+- Each identity also has a shape, drawn in the corner of its header band: arcs for speaking,
+  angular stripes for writing, steps for teaching, points for research (spec §4, `global.css`).
 - Full-bleed color bands and edge-to-edge block mosaics. No outlines, no drop shadows,
   square corners (the `--shadow-*` and `--radius-*` tokens are none/0).
 - Coral and teal carry ink text only; violet carries white/paper only.
