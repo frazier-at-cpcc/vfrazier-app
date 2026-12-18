@@ -109,3 +109,77 @@ in `tokens.css`, so every page (including the standalone resource pages) still r
 
 - Mobile horizontal overflow on `/`, `/writing` (nav links didn't wrap) and `/speaking`
   (booking form inputs had an intrinsic min width). Both existed before this branch.
+
+## 8. Diagrams
+
+This section was added on 2026-12-18. It applies to every diagram drawn in the colorblock
+system, in any course.
+
+A fill color means one thing for the whole of a course. A student who learns in the first
+module that a lilac field is a host reads every later diagram with that rule. A host drawn in
+ink six modules later looks like a different kind of thing.
+
+The Proxmox VE course shows how the rule fails. Its style guide gave a color table and allowed
+any diagram to rebind a color with a local legend. Across 93 diagrams, the backup server was ink in one, stone in another, and lilac in two. The NAS was
+coral in five diagrams and lilac in one. Nine diagrams were recolored to repair it
+(`frazier-at-cpcc/proxmox-nitic`, pull request 11).
+
+### Fixed Roles
+
+Six fills carry the same role in every course.
+
+| Fill | Role |
+|---|---|
+| Stone `#e3dacb` | Structure: a group field, a legend, a label backing, or a thing outside the system under study |
+| Sun | Focus: the one element the diagram is about |
+| Blush, with a thick ink X | State: failed, offline, or blocked |
+| Mint | State: healthy, kept, or allowed |
+| Butter, with a sun edge bar | Placeholder for a value the reader replaces |
+| White | A nested block inside a stone or colored field |
+
+Stone has the same value as `--footer-text`, so ink on stone is the 13.56:1 pair from section 2.
+A diagram sits on a transparent canvas over a paper or white slide. A paper or white block
+placed directly on the canvas disappears, so stone is the neutral block there.
+
+### The Concept Ledger
+
+Violet, teal, coral, lilac, ink, and ink 2 are the identity fills. Each course binds them to
+its own recurring concepts in a **concept ledger**, a table in the course's diagram style guide.
+Each row gives a concept, its fill, and the names the concept is drawn under. The Proxmox VE
+ledger binds host to lilac, virtual machine to violet, container to teal, storage to coral,
+Proxmox service to ink, and physical switch to ink 2.
+
+Four rules govern the ledger.
+
+1. A ledger concept is drawn on its fill in every diagram of the course.
+2. Sun, blush, and mint are the only fills that replace an identity fill. The block keeps its
+   name label, so the reader still knows what it is.
+3. A one-off category borrows an identity fill only in a diagram where the ledger concept for
+   that fill does not appear, and the legend in that diagram names the category. A category
+   that appears in a second diagram gets a ledger row.
+4. A legend entry for a ledger concept begins with the ledger's name for it.
+
+The text pairings in section 2 still apply. Coral and teal carry ink text, violet carries white
+or paper, and ink 2 carries paper at 11.58:1.
+
+### Enforcement
+
+A written rule did not hold across 93 diagrams, so each course checks its ledger with a script.
+The checker reads the ledger table and finds each display label that matches a listed name. It
+fails the diagram when the block behind the label has another fill. The reference
+implementation is `lectures/diagrams/check.py` in the Proxmox VE repository, which reads the
+ledger from `lectures/diagrams/STYLE.md`. Its first run flagged eight diagrams, and all eight
+were real conflicts.
+
+### Limits
+
+The checker matches names. It enforces rule 1 for the names the ledger lists, and rules 2 to 4
+still depend on a reader.
+
+The strongest objection is that six identity fills are too few for a long course, and that a
+fixed binding leaves abstract diagrams with little to color. Rule 3 answers part of the
+objection, because a diagram with no virtual machine may borrow violet for a one-off category.
+It does not answer all of it. A reader trained to see violet as a virtual machine still sees
+violet in a disk layout, and the legend is the only correction. A course that needs a seventh
+recurring concept has no spare identity fill, and this spec does not yet say what that course
+should do.
