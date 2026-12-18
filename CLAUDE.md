@@ -81,6 +81,7 @@ functions/
   _middleware.ts    301 redirects alternate hosts → vfrazier.app
   api/book.ts       Booking form handler (Resend + Turnstile)
   api/book.test.ts  Unit tests for the handler
+.github/workflows/  notify-resources.yml, linkedin-posts.yml (scheduled LinkedIn scrape)
 public/             cv.pdf, favicon, og-default.png (served as-is)
 scripts/            render-og.mjs, render-cv-pdf.mjs (Playwright/Chromium renderers)
 docs/superpowers/   Design spec + implementation plan
@@ -102,6 +103,7 @@ file must satisfy that collection's Zod schema or the build fails.
 | `press` | `src/content/press/` | `.yaml` | Featured-in strip |
 | `career` | `src/content/career/` | `.yaml` | Career history rows (`/about`, `/cv`) |
 | `resources` | `src/content/resources/` | `.yaml` | Public study guides/templates/tools (`/resources`) |
+| `linkedinPosts` | `src/content/linkedin-posts/` | `.json` | Latest public LinkedIn posts (home §06). Machine-written, do not hand-edit |
 
 Some resources are hosted on the site itself as standalone pages under
 `src/pages/resources/*.astro` (e.g. the Stoplight AI Syllabus Kit and the
@@ -128,6 +130,16 @@ Key schema notes (see `content.config.ts` for the authoritative list):
   text shown as "For: …" on the card. Optional `links` (label + url list) puts
   multiple artifacts on one card (e.g. a handout plus its slide deck);
   `urlLabel` renames the primary link (default "View resource").
+
+**LinkedIn posts** are scraped, not authored: `.github/workflows/linkedin-posts.yml` runs
+`scripts/fetch-linkedin.mjs` every third day (and on manual dispatch), signed in with the
+`LINKEDIN_LI_AT` repo secret (the `li_at` session cookie). It writes the newest three public,
+non-repost posts to `src/content/linkedin-posts/` with each post's first image in
+`src/assets/linkedin/`, then commits to `main`. A failed run changes nothing. With no posts,
+`HomeLinkedIn.astro` renders nothing. The cookie expires periodically; a "not signed in"
+failure means the secret needs replacing. To remove the section by hand, delete the JSON files
+and their images together; if a build then fails with `ImageNotFound`, clear the stale content
+cache (`rm -rf .astro node_modules/.astro`).
 
 Empty collections render fallback empty-state UI — the site never blank-errors on
 missing content. When adding content, mirror the shape of an existing sibling file.
