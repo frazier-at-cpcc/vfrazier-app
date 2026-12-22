@@ -45,6 +45,7 @@ export const certifications: string[] = [
   'Double VCP — Data Center Virtualization & Network Virtualization',
   'VMware Carbon Black Endpoint Protection 2020',
   'Fortinet FortiGate 7.4 Operator',
+  'CompTIA SecAI+',
   'CompTIA Network+ ce',
 ];
 
