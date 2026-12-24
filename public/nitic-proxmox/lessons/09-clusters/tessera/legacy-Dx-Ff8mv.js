@@ -1,0 +1,1 @@
+import{tt as e}from"./index-BXXwicD4.js";e();
