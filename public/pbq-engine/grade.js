@@ -1,5 +1,7 @@
 // Pure scoring logic, shared by the page and the tests.
 export const fieldsOf = t => t.type === 'form' ? t.fields : t.type === 'grid' ? t.rows.flat().filter(c => c.id) : [];
+// The graded key of a spot part, or null for a plain line, which is shown but never scored or marked.
+export const spotKey = (t, i) => t.parts[i].plain ? null : `${t.id}:${i}`;
 const norm = s => String(s ?? '').trim().toLowerCase();
 // Full form of an IPv6 address, so equivalent spellings match. Other text returns unchanged.
 export function ip6(s) {
