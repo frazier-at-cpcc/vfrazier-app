@@ -65,6 +65,17 @@ describe('Linux shell', () => {
     expect(run('cp a.log keep/b.txt')).toMatch(/Read-only/); run('cat missing && rm a.log'); expect(s.files['a.log']).toBeDefined();
     expect(run('frob')).toMatch(/not found/); expect(run("echo 'open")).toMatch(/matching/);
   });
+  it('protects read-only folders from every command that writes', () => {
+    for (const c of ["sed -i 's/x/y/' keep/b.txt", 'chmod 777 keep/b.txt', 'rm keep/b.txt', 'mv keep/b.txt c', 'echo y > keep/b.txt']) {
+      const { s, run } = make(), before = JSON.stringify(s.files);
+      expect(run(c)).toMatch(/Read-only/); expect(JSON.stringify(s.files)).toBe(before);
+    }
+  });
+  it('reports a file that is not a checksum list', () => {
+    const { run } = make();
+    expect(run('sha256sum -c a.log')).toMatch(/no properly formatted/);
+    expect(run('echo -n "" | sha256sum -c')).toMatch(/no properly formatted/);
+  });
   it('does not accept a wrong action as a solution', () => {
     const goals = (id, ...cmds) => { const t = secai.SIMS.find((x) => x.id === id).tasks.find((x) => x.type === 'term'), s = t.shell.init(); cmds.forEach((c) => t.shell.run(c, s)); return t.goals.map((g) => g.test(s)); };
     expect(goals('data-preparation', 'sha256sum clean.csv cleanse.py provenance.txt > MANIFEST', 'sha256sum -c MANIFEST')).toEqual([false, false, false]);

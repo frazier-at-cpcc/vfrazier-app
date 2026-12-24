@@ -147,7 +147,7 @@ const TOOLS = {
     const re = regex(m[0], m[2].toLowerCase()), sub = t => join(lines(t).map(l => l.replace(re, () => m[1])));
     if (!o.i) return sub(input(s, r, i, 'sed'));
     if (!r.length) fail('sed: no input files');
-    for (const f of r) { const t = read(s, f, 'sed'); s.files[path(f)].text = sub(t); }
+    for (const f of r) { const t = read(s, f, 'sed'); lock(s, path(f), 'sed'); s.files[path(f)].text = sub(t); }
     return '';
   },
   diff(a, s) {
@@ -160,8 +160,9 @@ const TOOLS = {
   sha256sum(a, s, i) {
     const [o, r] = opts(a.map(x => x === '--check' ? '-c' : x), 'c');
     if (!o.c) return r.length ? join(r.map(f => `${s.files[path(f)]?.sha ?? sha256(read(s, f, 'sha256sum'))}  ${f}`)) : sha256(input(s, [], i, 'sha256sum')) + '  -\n';
-    const out = []; let bad = 0;
-    for (const l of lines(input(s, r, i, 'sha256sum'))) { const [h, f] = l.split(/\s+/), t = s.files[path(f)], ok = t && (t.sha ?? sha256(t.text)) === h; if (!ok) bad++; out.push(`${f}: ${ok ? 'OK' : t ? 'FAILED' : 'FAILED open or read'}`); }
+    const out = [], list = lines(input(s, r, i, 'sha256sum')); let bad = 0;
+    if (!list.length || !list.every(l => /^[0-9a-f]{64}\s+\S+$/i.test(l))) fail(`sha256sum: ${r[0] ?? 'standard input'}: no properly formatted SHA256 checksum lines found`);
+    for (const l of list) { const [h, f] = l.split(/\s+/), t = s.files[path(f)], ok = t && (t.sha ?? sha256(t.text)) === h; if (!ok) bad++; out.push(`${f}: ${ok ? 'OK' : t ? 'FAILED' : 'FAILED open or read'}`); }
     s.did[bad ? 'checkFailed' : 'checkOk'] = sig(s);
     if (bad) out.push(`sha256sum: WARNING: ${bad} computed checksum${bad > 1 ? 's' : ''} did NOT match`);
     return bad ? fail(out.join('\n')) : join(out);
@@ -172,7 +173,7 @@ const TOOLS = {
   chmod(a, s) {
     const [m, ...r] = a; if (!r.length) fail('usage: chmod mode file');
     for (const f of r) {
-      read(s, f, 'chmod'); const F = s.files[path(f)];
+      read(s, f, 'chmod'); lock(s, path(f), 'chmod'); const F = s.files[path(f)];
       if (/^0?[0-7]{3}$/.test(m)) { F.mode = m.slice(-3); continue; }
       const x = /^([ugoa]*)([-+=])([rwx]*)$/.exec(m) || fail(`chmod: invalid mode: '${m}'`), bits = [...x[3]].reduce((t, c) => t | { r: 4, w: 2, x: 1 }[c], 0), who = !x[1] || x[1].includes('a') ? 'ugo' : x[1];
       F.mode = [...'ugo'].map((w, k) => { const v = +F.mode[k]; return !who.includes(w) ? v : x[2] === '+' ? v | bits : x[2] === '-' ? v & ~bits : bits; }).join('');
