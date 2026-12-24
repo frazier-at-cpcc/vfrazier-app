@@ -1,5 +1,5 @@
 // Browser interface for a set of PBQ simulations. Each set calls run() with its content and page text.
-import { grade, initial, solved } from './grade.js';
+import { grade, initial, solved, spotKey } from './grade.js';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -30,7 +30,7 @@ function home() {
     ${Object.keys(done).length ? '<button data-a="clear">Erase my progress</button>' : ''}</footer></div>`;
 }
 
-const mark = k => !res || shown ? '' : `<span class="mark ${res[k] ? 'y' : 'n'}">${res[k] ? '✓ Correct' : '✗ Incorrect'}</span>`;
+const mark = k => k == null || !res || shown ? '' : `<span class="mark ${res[k] ? 'y' : 'n'}">${res[k] ? '✓ Correct' : '✗ Incorrect'}</span>`;
 function control(f, name) {
   const v = st[f.id], at = `data-f="${f.id}" ${name ? `aria-label="${esc(name)}"` : `id="f-${f.id}"`}`;
   if (f.kind === 'toggle') return `<span class="tog"><input type="checkbox" role="switch" ${at} ${v ? 'checked' : ''}><span>${v ? 'On' : 'Off'}</span></span>`;
@@ -44,7 +44,7 @@ const VIEW = {
   grid: t => `<div class="grid"><table><thead><tr>${t.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-h="${t.head[i]}">${control(c, `${t.head[i]}: ${r[0]}`)}${mark(c.id)}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`,
   order: t => `<p class="note">Drag an item, or use its arrow buttons.</p><ol class="order">${st[t.id].map((v, i, a) => `<li draggable="true" data-o="${t.id}" data-i="${i}"><span class="num">${i + 1}</span><span class="tx">${t.items[v]}${mark(`${t.id}:${i}`)}</span>
     <button data-a="up" aria-label="Move up: ${t.items[v]}" ${i ? '' : 'disabled'}>↑</button><button data-a="down" aria-label="Move down: ${t.items[v]}" ${i < a.length - 1 ? '' : 'disabled'}>↓</button></li>`).join('')}</ol>`,
-  spot: t => `<p class="note">Select a line to flag it. Select it again to remove the flag.</p><div class="spot">${t.parts.map((p, i) => `<button data-s="${t.id}" data-i="${i}" aria-pressed="${!!st[t.id][i]}">${esc(p.t)}${mark(`${t.id}:${i}`)}</button>`).join('')}</div>`,
+  spot: t => `<p class="note">Select a line to flag it. Select it again to remove the flag.</p><div class="spot">${t.parts.map((p, i) => `<button data-s="${t.id}" data-i="${i}" aria-pressed="${!!st[t.id][i]}">${esc(p.t)}${mark(spotKey(t, i))}</button>`).join('')}</div>`,
   term: t => `<p class="note">${t.note}</p><div class="term" data-t="${t.id}"><pre>${esc(log[t.id] || '')}</pre><form><label for="in-${t.id}">${esc(t.shell.prompt(st[t.id]))}</label><input id="in-${t.id}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command"></form></div>
     <ul class="goals">${goals(t)}</ul>${shown ? `<h3>Commands that complete the task</h3><pre>${esc(t.solution.join('\n'))}</pre>` : ''}`
 };
