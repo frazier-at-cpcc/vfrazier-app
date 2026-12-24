@@ -1,22 +1,8 @@
 import { ios, leaseShell } from './shells.js';
+import { sel, txt, tog, cell, tcell, table, pick, topo } from '../pbq-engine/kit.js';
 
 export const DOMAINS = { 1: 'Networking concepts', 2: 'Network implementation', 3: 'Network operations', 4: 'Network security', 5: 'Network troubleshooting' };
 export const WEIGHTS = { 1: 23, 2: 20, 3: 19, 4: 14, 5: 24 };
-
-const sel = (id, label, options, answer, start) => ({ id, label, kind: 'select', options, answer, start });
-const txt = (id, label, answer, start = '', accept) => ({ id, label, kind: 'text', answer, start, accept });
-const tog = (id, label, start, answer) => ({ id, label, kind: 'toggle', start, answer });
-const cell = (id, options, answer) => ({ id, kind: 'select', options, answer });
-const tcell = (id, answer) => ({ id, kind: 'text', answer });
-const table = (head, rows) => `<table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-// One-column matching worksheet: rows are [prompt, answer].
-const pick = (id, title, head, options, rows) => ({ type: 'grid', id, title, head, rows: rows.map(([q, a], i) => [q, cell(id + (i + 1), options, a)]) });
-// Network diagram. nodes: { id: [x, y, title, subtitle, hub] }, links: [from, to, label, label near from, label near to]
-function topo(label, w, h, nodes, links) {
-  const W = 134, H = 46, edge = (a, b) => { const x = Math.abs(b[0] - a[0]), y = Math.abs(b[1] - a[1]); return Math.min(W / 2 / x, H / 2 / y) + 27 / Math.hypot(x, y); };
-  const at = (a, b, k) => `x="${Math.round(a[0] + (b[0] - a[0]) * k)}" y="${Math.round(a[1] + (b[1] - a[1]) * k) + 4}"`;
-  return `<svg class="topo" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${links.map(([a, b]) => `<line x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}"/>`).join('')}${links.map(([a, b, m, p, q]) => [[m, .5], [p, edge(nodes[a], nodes[b])], [q, 1 - edge(nodes[a], nodes[b])]].filter(x => x[0]).map(([t, k]) => `<text class="l" ${at(nodes[a], nodes[b], k)}>${t}</text>`).join('')).join('')}${Object.values(nodes).map(([x, y, t, s, hub]) => `<g${hub ? ' class="hub"' : ''}><rect x="${x - W / 2}" y="${y - H / 2}" width="${W}" height="${H}"/><text class="t" x="${x}" y="${y + (s ? -3 : 5)}">${t}</text>${s ? `<text x="${x}" y="${y + 14}">${s}</text>` : ''}</g>`).join('')}</svg>`;
-}
 
 const ACT = ['Allow', 'Deny'];
 const LAYERS = ['1. Physical', '2. Data link', '3. Network', '4. Transport', '5. Session', '6. Presentation', '7. Application'];
@@ -141,7 +127,7 @@ export const SIMS = [
       ['Extend a layer 2 segment between two data centers across a layer 3 network.', 'VXLAN'], ['Choose between broadband, LTE, and MPLS for each application from a central controller.', 'SD-WAN'], ['Authenticate and authorize every request, including requests from the internal network.', 'Zero trust architecture'],
       ['Combine wide area networking and cloud-delivered security for remote users in one service.', 'SASE'], ['Keep switch configurations as templates in version control and deploy them automatically.', 'Infrastructure as code']]),
     { type: 'form', id: 'f', title: 'IPv6 worksheet', fields: [
-      txt('short', 'Shortest form of the server address', '2001:db8:0:a0::c15'), txt('ll', 'EUI-64 link-local address of H1', 'fe80::253:ff:fe1a:2b3c'),
+      txt('short', 'Shortest form of the server address', '2001:db8:0:a0::c15'), { ...txt('ll', 'EUI-64 link-local address of H1', 'fe80::253:ff:fe1a:2b3c'), ip6: true },
       sel('len', 'Prefix length that SLAAC requires on the LAN', ['/48', '/56', '/64', '/128'], '/64'),
       sel('ra', 'Message that gives H1 its network prefix', ['Neighbor solicitation', 'Router advertisement', 'DHCP offer', 'ARP reply'], 'Router advertisement')] }],
   why: ['Leading zeros in each group can be removed. The double colon replaces the longest run of zero groups and can appear only once.', 'EUI-64 inserts FFFE in the middle of the MAC address and inverts the seventh bit, so 00 becomes 02. The result is 0253:00FF:FE1A:2B3C.', 'NAT64 translates between the protocols. Tunneling places IPv6 packets inside IPv4 packets and requires IPv6 at both ends.', 'VXLAN places Ethernet frames inside UDP datagrams and supports about 16 million segments.', 'SASE includes SD-WAN and adds security services from the cloud.', 'Port address translation shares one IPv4 address among many hosts and does not involve IPv6.']

@@ -58,6 +58,11 @@ tbody th{background:#fff;color:var(--text);font-weight:400;min-width:120px}
 pre{font:400 .9rem/1.5 var(--mono);margin:0;padding:12px;background:#fff;border:1px solid var(--rule);overflow-x:auto}
 blockquote{margin:0;padding:12px 16px;background:#fff;border:1px solid var(--rule)}
 select,input[type=text]{font:400 1rem/1.3 "Inter Variable",system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--muted);padding:9px 10px;width:100%;min-width:130px;min-height:44px}
+.pick{display:grid;min-width:130px}.pick>*{grid-area:1/1}
+.pick select{height:100%;min-width:0;appearance:none;color:transparent;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2315110d' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center}
+.pick option{color:var(--ink);background:#fff}
+.pick span{align-self:center;pointer-events:none;color:var(--ink);line-height:1.3;padding:9px 30px 9px 12px;overflow-wrap:anywhere;min-width:0}
+@media(forced-colors:active){.pick select{appearance:auto;color:FieldText;background:Field}.pick span{display:none}}
 .field{display:grid;grid-template-columns:minmax(180px,42%) 1fr;gap:4px 20px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
 .field:last-child{border:0}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px}
