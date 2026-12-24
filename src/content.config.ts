@@ -76,7 +76,7 @@ const courses = defineCollection({
   schema: z.object({
     code: z.string(),
     title: z.string(),
-    institution: z.enum(['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake Tech', 'Wayne CC', 'Lenoir CC', 'East Carolina University', 'Point University']),
+    institution: z.enum(['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wayne CC', 'East Carolina University', 'Point University']),
     level: z.enum(['Associate', 'Bachelor', 'Graduate', 'Honors']),
     lastTaught: z.string(), // a term, or 'Scheduled for <term>' for a course that has not started
     description: z.string().optional(),
