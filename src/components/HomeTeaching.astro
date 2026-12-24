@@ -4,7 +4,7 @@ import SectionHead from './SectionHead.astro';
 import InstitutionCard from './InstitutionCard.astro';
 
 // Intentional curation: the home page shows only courses flagged `current: true`
-// (this term or the next one), so it is deliberately a subset of the full
+// (this term, the next one, or a recent course worth featuring), so it is deliberately a subset of the full
 // course history rendered on /cv and /teaching. Same source (the `courses`
 // collection) — the difference is the `current` filter, not drift.
 const allCurrent = (await getCollection('courses', ({ data }) => data.current));

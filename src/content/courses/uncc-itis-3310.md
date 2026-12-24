@@ -5,4 +5,5 @@ institution: UNC Charlotte
 level: Bachelor
 lastTaught: Summer 2026
 description: Architectural patterns, design principles, and trade-off analysis for software-intensive systems.
+current: true
 ---

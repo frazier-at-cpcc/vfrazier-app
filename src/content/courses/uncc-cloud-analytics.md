@@ -5,4 +5,5 @@ institution: UNC Charlotte
 level: Graduate
 lastTaught: Fall 2026
 description: Cloud-native architectures for analytics workloads on AWS, Azure, and Google Cloud — from data ingest to ML serving.
+current: true
 ---
