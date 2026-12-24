@@ -2,18 +2,19 @@
 import { describe, expect, it } from 'vitest';
 import * as network from '../public/network-plus-pbqs/sims.js';
 import * as secai from '../public/secai-plus-pbqs/sims.js';
-import { fieldsOf, grade, initial, solved } from '../public/pbq-engine/grade.js';
+import * as security from '../public/security-plus-pbqs/sims.js';
+import { fieldsOf, grade, initial, solved, spotKey } from '../public/pbq-engine/grade.js';
 import { bash, sha256 } from '../public/pbq-engine/bash.js';
 import { ios } from '../public/network-plus-pbqs/shells.js';
 import { createHash } from 'node:crypto';
 
 const prose = (s) => [s.title, s.brief, ...s.why, ...s.tasks.flatMap((t) => [t.title, t.note || '', ...(t.items || []), ...(t.goals || []).map((g) => g.label), ...(t.parts || []).map((p) => p.t), ...fieldsOf(t).flatMap((f) => [f.label || '', ...(f.options || [])]), ...(t.rows || []).flat().filter((c) => typeof c === 'string')]), ...(s.evidence || []).map((e) => e.html)].join('\n').replace(/<pre>[\s\S]*?<\/pre>|<code>.*?<\/code>|&\w+;/g, '');
 
-describe.each([['Network+', network], ['SecAI+', secai]])('%s', (_, { SIMS, DOMAINS, WEIGHTS }) => {
-  it('has 30 simulations, distributed by the exam weights', () => {
-    expect(SIMS).toHaveLength(30);
-    expect(new Set(SIMS.map((s) => s.id)).size).toBe(30);
-    for (const d of Object.keys(DOMAINS)) expect(Math.abs(SIMS.filter((s) => s.d === +d).length - WEIGHTS[d] * 0.3)).toBeLessThan(1);
+describe.each([['Network+', network, 30], ['SecAI+', secai, 30], ['Security+', security, 40]])('%s', (_, { SIMS, DOMAINS, WEIGHTS }, count) => {
+  it('has every simulation, distributed by the exam weights', () => {
+    expect(SIMS).toHaveLength(count);
+    expect(new Set(SIMS.map((s) => s.id)).size).toBe(count);
+    for (const d of Object.keys(DOMAINS)) expect(Math.abs(SIMS.filter((s) => s.d === +d).length - WEIGHTS[d] * count / 100)).toBeLessThan(1);
   });
 
   describe.each(SIMS.map((s) => [s.id, s]))('%s', (_, s) => {
@@ -32,7 +33,7 @@ describe.each([['Network+', network], ['SecAI+', secai]])('%s', (_, { SIMS, DOMA
       }
     });
     it('keeps the writing register', () => {
-      expect(prose(s).match(/.{0,20}([—–;]|\w'(t|s|re|ll|ve)\b|\b(simply|just|easily|obviously)\b).{0,10}/i)).toBeNull();
+      expect(prose(s).match(/.{0,20}([—–;]|\w'(t|s|re|ll|ve)\b|\b(simply|just(?!-in-time)|easily|obviously)\b).{0,10}/i)).toBeNull();
     });
     it('accepts every solution command', () => {
       for (const t of s.tasks) if (t.type === 'term') { const st = t.shell.init(); for (const c of t.solution) expect(`${c}: ${t.shell.run(c, st)}`).not.toMatch(/: %|rejected|not recognized|command not found|No such file|not available|usage:/); }
@@ -84,6 +85,29 @@ describe('Linux shell', () => {
     expect(goals('usage-investigation', 'gwctl revoke hd-7f3a', 'gwctl revoke in-21c9')).toEqual([false, false, false]);
     expect(goals('ai-malware', 'edrctl isolate ws-118', 'edrctl isolate DEV-02', 'proxyctl ai-policy block-all')).toEqual([false, false]);
     expect(goals('model-pipeline', 'modelctl deploy v1', 'pip-audit -r requirements.txt')).toEqual([false, false, false]);
+  });
+});
+
+describe('Security+ terminals', () => {
+  it('gives no mark to a plain line, and accepts the sed form that help shows', () => {
+    const t = security.SIMS.find((x) => x.id === 'quishing-deepfake').tasks.find((x) => x.type === 'spot');
+    expect([spotKey(t, 0), spotKey(t, 1)]).toEqual(['s:0', null]);
+    const sh = security.SIMS.find((x) => x.id === 'harden-server').tasks[0].shell, s = sh.init();
+    sh.run('sed -i s/^PasswordAuthentication.*/PasswordAuthentication no/ /etc/ssh/sshd_config', s); expect(s.sshd.PasswordAuthentication).toBe('no');
+  });
+  it('does not accept a wrong action as a solution', () => {
+    const goals = (id, ...cmds) => { const t = security.SIMS.find((x) => x.id === id).tasks.find((x) => x.type === 'term'), s = t.shell.init(); cmds.forEach((c) => t.shell.run(c, s)); return t.goals.map((g) => g.test(s)); };
+    expect(goals('sign-in-attack', 'fwctl block 10.20.4.32', 'idctl reset mlopez')).toEqual([false, false]);
+    expect(goals('sign-in-attack', 'fwctl block 203.0.113.58', 'fwctl block 10.20.4.32')).toEqual([false, false]);
+    expect(goals('sign-in-attack', 'fwctl block 10.20.4.32', 'fwctl unblock 10.20.4.32', 'fwctl block 203.0.113.58')).toEqual([true, false]);
+    expect(goals('flow-investigation', 'cp flows.log evidence.txt', 'edrctl isolate 10.20.8.5', 'fwctl block 198.51.100.10')).toEqual([false, false, false]);
+    expect(goals('installer-integrity', 'sha256sum -c SHA256SUMS', 'mv vpn-client-9.1.pkg quarantine/', 'cp mirror-east/vpn-client-9.1.pkg .', 'sha256sum *.pkg > SHA256SUMS', 'sha256sum -c SHA256SUMS')).toEqual([true, true, false]);
+  });
+  const shell = security.SIMS.find((x) => x.id === 'harden-server').tasks[0].shell;
+  it('refuses to enable the firewall before SSH is allowed, and usermod -l does not lock', () => {
+    const s = shell.init();
+    expect(shell.run('sudo ufw enable', s)).toMatch(/allowing 22/); expect(s.ufw.enabled).toBe(false);
+    shell.run('usermod -l svc_legacy', s); expect(s.disabled.has('svc_legacy')).toBe(false);
   });
 });
 
