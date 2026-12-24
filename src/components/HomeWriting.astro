@@ -17,7 +17,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 ---
 <section class="section">
   <div class="inner">
-    <SectionHead number="04" label="Writing" title="Recent posts." moreLabel="All writing" moreHref="/writing" tone="ink" />
+    <SectionHead number="05" label="Writing" title="Recent posts." moreLabel="All writing" moreHref="/writing" tone="ink" />
     {posts.length === 0 ? (
       <p class="empty">First post coming soon. <a href="/rss.xml">Subscribe via RSS</a> to be notified.</p>
     ) : (

@@ -18,7 +18,7 @@ function formatDate(d: Date) {
 {posts.length > 0 && (
   <section class="section">
     <div class="inner">
-      <SectionHead number="06" label="LinkedIn" title="Lately on LinkedIn." moreLabel="Follow on LinkedIn" moreHref="https://linkedin.com/in/fraziersmith" tone="violet" />
+      <SectionHead number="07" label="LinkedIn" title="Lately on LinkedIn." moreLabel="Follow on LinkedIn" moreHref="https://linkedin.com/in/fraziersmith" tone="violet" />
       <div class:list={['grid', `n-${posts.length}`]}>
         {posts.map((p, i) => (
           <a class:list={['card', `f-${fills[i % fills.length]}`]} href={p.data.url} rel="noopener">

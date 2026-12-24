@@ -1,7 +1,8 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntries, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
+import KeepReading from '../../components/KeepReading.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -15,6 +16,13 @@ interface Props { post: CollectionEntry<'posts'>; }
 const { post } = Astro.props;
 const { Content } = await render(post);
 
+// Posts in the same category come first, then the newest.
+const sameCategory = (p: CollectionEntry<'posts'>) => Number(p.data.category === post.data.category);
+const posts = (await getCollection('posts', ({ id, data }) => !data.draft && id !== post.id))
+  .sort((a, b) => sameCategory(b) - sameCategory(a) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
+const resources = await getEntries(post.data.resources);
+
 const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const readingMin = Math.max(1, Math.round(words / 220));
 ---
@@ -26,4 +34,5 @@ const readingMin = Math.max(1, Math.round(words / 220));
   readingMin={readingMin}
 >
   <Content />
+  <KeepReading slot="after" posts={posts} resources={resources} />
 </PostLayout>

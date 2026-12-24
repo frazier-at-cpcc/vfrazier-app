@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+import SpeakingCard from './SpeakingCard.astro';
+
+// Resources a visitor can use in the browser right away, in display order. The last tile links to the rest.
+const picks = ['security-plus-pbqs', 'network-plus-pbqs', 'secai-plus-pbqs', 'linuxlearninglabs', 'nitic-proxmox'];
+const all = await getCollection('resources');
+const cards = picks.map((id) => {
+  const r = all.find((x) => x.id === id);
+  if (!r) throw new Error(`HomeResources: no resource named ${id}`);
+  return r.data;
+});
+const fills = ['white', 'mint', 'butter', 'mint', 'white'] as const;
+---
+<section class="section">
+  <div class="inner">
+    <SectionHead number="03" label="Resources" title="Free practice and labs." moreLabel="All resources" moreHref="/resources" tone="teal" />
+    <div class="grid">
+      {cards.map((r, i) => <SpeakingCard tag={r.kind} title={r.title.replace(/\(\S+\)/, (code) => code.replaceAll('-', '\u2011'))} excerpt={r.summary} href={r.url} fill={fills[i]} />)}
+      <SpeakingCard featured tag="Library" title={`See all ${all.length} resources`} excerpt="Study guides, AI teaching materials, course content, and tools, free to use and adapt." href="/resources" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .section { padding: var(--space-section) 0; background: var(--lilac); color: var(--ink); }
+  .inner { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-page-x); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>

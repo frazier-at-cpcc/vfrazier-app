@@ -37,7 +37,7 @@ const tones = ['ink', 'white', 'violet'] as const;
 ---
 <section class="section">
   <div class="inner">
-    <SectionHead number="05" label="Teaching" title="Where I teach." moreLabel="All courses" moreHref="/teaching" tone="violet" />
+    <SectionHead number="06" label="Teaching" title="Where I teach." moreLabel="All courses" moreHref="/teaching" tone="violet" />
     <div class="grid">
       {institutions.map((i, idx) => (
         <InstitutionCard name={i.name} role={i.role} courses={i.courses} tone={tones[idx % tones.length]} />

@@ -20,7 +20,7 @@ const fills = ['white', 'lilac', 'blush', 'mint'] as const;
         <SpeakingCard
           tag={t.data.tag}
           title={t.data.title}
-          excerpt={t.body?.split('\n').filter(Boolean).slice(0, 1).join(' ') || t.data.abstract.split('\n')[0]}
+          excerpt={t.data.abstract.split('\n')[0]}
           featured={t.data.featured}
           nsfFunded={t.data.nsfFunded}
           href={`/speaking#${t.id}`}

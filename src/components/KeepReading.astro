@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'posts'>[]; resources: CollectionEntry<'resources'>[]; }
+const { posts, resources } = Astro.props;
+const items = [
+  ...resources.map((r) => ({ kind: 'Free resource', title: r.data.title, text: r.data.summary, href: r.data.url })),
+  ...posts.map((p) => ({ kind: 'Post', title: p.data.title, text: p.data.description, href: `/writing/${p.id}` })),
+];
+---
+<nav class="keep" aria-labelledby="keep-title">
+  <h2 id="keep-title">{resources.length > 0 ? 'Related posts and resources' : 'More posts'}</h2>
+  <ul>
+    {items.map((i) => (
+      <li><a href={i.href}><span class="kind">{i.kind}</span><strong>{i.title}</strong><span class="text">{i.text}</span></a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .keep { margin-top: 48px; }
+  h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 18px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px; background: var(--white); color: var(--ink); border-top: 6px solid var(--violet); transition: background-color .15s, color .15s; }
+  a:hover { background: var(--ink); color: var(--paper); }
+  .kind { font-size: 12px; font-weight: 700; color: var(--violet); }
+  strong { font-size: 17px; line-height: 1.25; }
+  .text { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+  a:hover .kind, a:hover .text { color: inherit; }
+  @media (max-width: 720px) { ul { grid-template-columns: 1fr; } }
+</style>
