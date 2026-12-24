@@ -20,7 +20,7 @@ test('nav links work to all primary pages', async ({ page }) => {
 test('speaking page renders 8 topic cards and booking form', async ({ page }) => {
   await page.goto('/speaking');
   await expect(page.locator('.topic')).toHaveCount(8);
-  await expect(page.locator('form#book')).toBeVisible();
+  await expect(page.locator('form#book-form')).toBeVisible();
   await expect(page.getByLabel(/Your name/i)).toBeVisible();
 });
 
