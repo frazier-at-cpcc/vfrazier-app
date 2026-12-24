@@ -5,8 +5,8 @@ Guidance for Claude Code (and other AI assistants) working in this repository.
 ## What this is
 
 `vfrazier.app` is the personal brand / portfolio site for **Dr. Frazier A. Smith** —
-AI & IT educator, NSF co-PI, and Department Chair for Network Management,
-Cybersecurity, and Cloud & Virtualization at Central Piedmont Community College.
+AI & IT educator, NSF co-PI, and Department Chair for Cloud and Networking,
+IT Support, and Cybersecurity at Central Piedmont Community College.
 The site serves four professional identities (speaking, writing, teaching, research)
 with **speaking invitations** as the primary inbound conversion target.
 
