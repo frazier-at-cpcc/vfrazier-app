@@ -86,7 +86,7 @@ const links = [
     transition: background-color .12s, color .12s;
   }
   .book:hover { background: var(--sun); color: var(--ink); }
-  @media (max-width: 860px) {
+  @media (max-width: 960px) { /* below this the name, links, and button do not fit on one row */
     .nav { flex-wrap: wrap; padding-left: 20px; }
     .brand { padding: 14px 0; }
     .links {
