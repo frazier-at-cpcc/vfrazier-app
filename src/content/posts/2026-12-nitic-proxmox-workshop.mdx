@@ -1,0 +1,36 @@
+---
+title: 'Three Days of Proxmox VE 9 With IT Educators at NITIC'
+description: 'Notes from teaching a three-day NITIC workshop on Proxmox VE 9.2 and Proxmox Backup Server 4.2 to IT faculty, from the first install to a live failover and a closing homelab lab with storage, single sign-on, and local AI. Every slide deck, lesson, and lab manual is free on this site.'
+pubDate: 2026-12-17T17:00:00Z
+category: 'Teaching'
+draft: false
+---
+
+![Teaching Proxmox VE 9 to IT educators](../../assets/posts/nitic-proxmox-workshop/header.png)
+
+This week I taught a three-day NITIC workshop on Proxmox VE 9.2 and Proxmox Backup Server 4.2 at Central Piedmont. The room was full of IT education professionals, people who teach this material to their own students and who asked the questions their students will ask. I enjoyed every hour of teaching this group.
+
+## What We Covered
+
+The workshop ran nine modules over three days. Day 1 covered the architecture, subscriptions and repositories, installation, and the web interface. Day 2 covered users and permissions, virtual machines and containers, local and networked storage, and backups with Proxmox Backup Server. Day 3 covered bridges, bonds, VLANs, the software-defined network and firewall, the command line, and a three-node cluster with a live high availability failover. Each module paired with a lab from the NDG NETLAB+ course Proxmox VE 9: Setup and Management.
+
+## The Closing Lab
+
+The workshop closes with three hours of fun: a household homelab built live on one Proxmox node, starting from a clean installation, with community scripts and Docker.
+
+- TrueNAS in a VM, on two passed-through disks, holds the photos, the documents, and the Proxmox backups.
+- Paperless files a scanned electric bill, and Paperless-AI writes its title and tags and answers "What is the total, and when is it due?"
+- Mealie turns a plain-text cornbread recipe into nine ingredients and six steps with AI.
+- Immich finds "dog on a beach" among five photos with no tags typed by anyone.
+- One model in an Ollama container serves both AI apps on the CPU, and one Keycloak login opens Proxmox and all three apps.
+- A Cloudflare Tunnel shows one shared photo on a phone without opening a port on the router.
+
+Near the end, the lab shuts TrueNAS down on purpose. Mealie keeps working, Immich and the Paperless originals stop, and the class sees why the storage VM starts first and why a homelab protects its files and its databases separately. Each participant leaves with a written plan for a homelab of their own.
+
+## Thank You
+
+Thank you to everyone who spent three days of their December in that room. I look forward to the chance to offer this workshop again.
+
+## Every Resource Is Free
+
+All of the materials for this workshop are on the [NITIC Proxmox VE 9 resource page](/resources/nitic-proxmox): ten interactive lessons, twenty slide PDFs, and the homelab lab manual with its sample files. The same goes for every course I teach. The slides, labs, study guides, and tools are on my [resources page](/resources) for anyone to use in their own classroom.

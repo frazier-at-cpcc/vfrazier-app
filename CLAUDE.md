@@ -110,6 +110,11 @@ Some resources are hosted on the site itself as standalone pages under
 ticket-flow lab template) — their cards in the `resources` collection point at
 the absolute `https://vfrazier.app/resources/<slug>` URL.
 
+`public/network-plus-pbqs/`, `public/secai-plus-pbqs/` (30 practice simulations each), and
+`public/security-plus-pbqs/` (40) are standalone browser apps with no build step. The scenarios and answers are in each
+`sims.js`, the interface, scoring, and Linux shell are shared in `public/pbq-engine/`, and
+`tests/pbqs.test.ts` checks everything. Run `npm run test` after any change.
+
 Key schema notes (see `content.config.ts` for the authoritative list):
 
 - **Posts** need `title`, `description`, `pubDate`, and a `category` from the enum
