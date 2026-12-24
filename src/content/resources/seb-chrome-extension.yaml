@@ -1,4 +1,6 @@
 title: 'Safe Exam Browser (SEB) LockDown Chrome Extension'
+summary: 'An open-source Chrome extension that runs Safe Exam Browser exams in a locked-down window.'
+topic: tools
 description: >-
   A Manifest V3 Chrome extension that ports the Safe Exam Browser Windows
   client (seb-win-refactoring) into the architecture of the Respondus LockDown

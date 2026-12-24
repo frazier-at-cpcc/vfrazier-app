@@ -8,7 +8,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 >
   <header class="page-header">
     <div class="container">
-      <span class="kicker">Resource · Course Materials</span>
+      <a class="kicker" href="/resources">← All resources</a>
       <h1>Linux Administration.</h1>
       <p class="lede">Slides, worksheets, and lab handouts from NOS-120, an introductory Linux course that uses Red Hat Enterprise Linux 10. Every file is a PDF.</p>
     </div>
@@ -58,6 +58,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .container { max-width: 880px; margin: 0 auto; padding-left: var(--space-page-x); padding-right: var(--space-page-x); }
   .page-header { padding: 70px 0 40px; border-bottom: 2px solid var(--ink); }
   .kicker { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; font-weight: 800; background: var(--ink); color: var(--page); padding: 4px 10px; border-radius: 4px; }
+  .kicker:hover { background: var(--violet); color: var(--white); }
   h1 { font-size: 52px; line-height: 1; margin: 18px 0 18px; font-weight: 800; letter-spacing: -.035em; }
   .lede { font-size: 17px; line-height: 1.55; max-width: 70ch; color: var(--ink-2); }
 

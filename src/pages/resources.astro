@@ -2,93 +2,137 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResourceSubscribe from '../components/ResourceSubscribe.astro';
+import { RESOURCE_TOPICS } from '../data/resource-topics';
 
 const resources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
+const groups = RESOURCE_TOPICS
+  .map((t) => ({ ...t, items: resources.filter((r) => r.data.topic === t.id) }))
+  .filter((g) => g.items.length > 0);
+
+// Pages on this site open in the same tab, so Back returns to the list. Files and other sites open a new one.
+const target = (url: string) => {
+  const u = new URL(url);
+  return u.origin === Astro.site?.origin && !/\.\w+$/.test(u.pathname) ? {} : { target: '_blank', rel: 'noopener' };
+};
 ---
 <BaseLayout title="Resources — Frazier Smith" description="Free study materials, templates, and tools for students and educators, published by Dr. Frazier A. Smith." current="resources">
   <header class="page-header cb-band">
     <div class="container">
       <span class="cb-kicker">Resources</span>
       <h1>Things I've made public.</h1>
-      <p class="lede">Study materials, templates, and tools — free to use, adapt, and fork.</p>
+      <p class="lede">Study materials, templates, and tools that are free to use, adapt, and fork.</p>
+      <a class="notify" href="#subscribe">Get an email when I add one</a>
     </div>
   </header>
 
-  <section class="container list-wrap">
-    {resources.length > 0 ? (
-      <div class="grid">
-        {resources.map((r) =>
-          r.data.links ? (
-            <article class="card">
-              <span class="kind">{r.data.kind}</span>
-              <h3>{r.data.title}</h3>
-              <p>{r.data.description}</p>
-              {r.data.audience && <span class="audience">For: {r.data.audience}</span>}
-              <span class="linkrow">
-                <a class="link" href={r.data.url} rel="noopener" target="_blank">{r.data.urlLabel} →</a>
-                {r.data.links.map((l) => (
-                  <a class="link" href={l.url} rel="noopener" target="_blank">{l.label} →</a>
-                ))}
-              </span>
-            </article>
-          ) : (
-            <a class="card hover" href={r.data.url} rel="noopener" target="_blank">
-              <span class="kind">{r.data.kind}</span>
-              <h3>{r.data.title}</h3>
-              <p>{r.data.description}</p>
-              {r.data.audience && <span class="audience">For: {r.data.audience}</span>}
-              <span class="link">{r.data.urlLabel} →</span>
-            </a>
-          )
-        )}
-      </div>
-    ) : (
-      <p class="empty">Nothing published here yet — check back soon.</p>
-    )}
-  </section>
+  {groups.length > 0 ? (
+    <div class="library">
+      <nav class="topics" id="topics" aria-label="Resource topics">
+        <ul class="container">
+          {groups.map((g) => (
+            <li><a class={`t-${g.id}`} href={`#${g.id}`}>{g.label} <span class="count" aria-label={`${g.items.length} resources`}>{g.items.length}</span></a></li>
+          ))}
+        </ul>
+      </nav>
+      {groups.map((g) => (
+        <section class={`container group t-${g.id}`} id={g.id} aria-labelledby={`${g.id}-title`}>
+          <div class="head">
+            <h2 id={`${g.id}-title`}>{g.label}</h2>
+            <p>{g.intro}</p>
+            <a class="up" href="#topics">All topics ↑</a>
+          </div>
+          <ul class="grid">
+            {g.items.map(({ data: r }) => (
+              <li class="card">
+                <span class="kind">{r.kind}</span>
+                <h3><a href={r.url} {...target(r.url)}>{r.title.split(/(\(\S+\))/).map((part, i) => (i % 2 ? <span class="nb">{part}</span> : part))}</a></h3>
+                <p>{r.summary}</p>
+                <span class="link" aria-hidden="true">{r.urlLabel} →</span>
+                <details>
+                  <summary>Details{r.links && ` and ${r.links.length} more ${r.links.length === 1 ? 'link' : 'links'}`}<span class="visually-hidden">: {r.title}</span></summary>
+                  <p>{r.description}</p>
+                  {r.audience && <p class="audience">For: {r.audience}</p>}
+                  {r.links && (
+                    <ul class="more">
+                      {r.links.map((l) => <li><a href={l.url} {...target(l.url)}>{l.label} →</a></li>)}
+                    </ul>
+                  )}
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  ) : (
+    <section class="container"><p class="empty">Nothing is published here yet. Check back soon.</p></section>
+  )}
 
   <ResourceSubscribe />
 </BaseLayout>
 
 <style>
   .container { max-width: var(--container-max); margin: 0 auto; padding-left: var(--space-page-x); padding-right: var(--space-page-x); }
-  .page-header { padding: 70px 0 40px; }
+  .page-header { padding: 56px 0 40px; }
   h1 { font-size: 60px; line-height: 1.02; margin: 18px 0 18px; font-weight: 900; letter-spacing: -.025em; max-width: 17ch; }
-  .lede { font-size: 17px; line-height: 1.55; max-width: 70ch; color: inherit; }
-  .list-wrap { padding: 50px 0 80px; }
+  .lede { font-size: 17px; line-height: 1.55; max-width: 70ch; color: inherit; margin-bottom: 18px; }
+  .notify { display: inline-block; font-size: 13px; background: var(--ink); color: var(--paper); font-weight: 800; padding: 9px 14px; }
+  .notify:hover { background: var(--violet); color: var(--white); }
 
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .card {
-    display: block;
-    background: var(--card);
-    border-top: 10px solid var(--teal);
-    padding: 24px;
-    color: var(--ink);
-  }
-  .card:nth-child(4n+2) { border-top-color: var(--violet); }
-  .card:nth-child(4n+3) { border-top-color: var(--coral); }
-  .card:nth-child(4n+4) { border-top-color: var(--sun); }
-  .card.hover:hover { box-shadow: inset 0 0 0 3px var(--ink); }
-  .linkrow { display: flex; gap: 16px; flex-wrap: wrap; }
-  .linkrow .link:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .kind {
-    display: inline-block;
-    font-size: 10px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    font-weight: 800;
-    color: var(--accent);
-  }
-  h3 { font-size: 19px; margin: 0 0 10px; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
-  p { font-size: 14px; line-height: 1.55; margin: 0 0 12px; color: var(--ink-2); }
-  .audience { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
-  .link { font-size: 13px; font-weight: 700; color: var(--accent); }
+  /* Each topic owns one color, on its jump link and on its cards. */
+  .t-exam-prep { --tone: var(--violet); --on: var(--white); }
+  .t-linux { --tone: var(--teal); --on: var(--ink); }
+  .t-ai-teaching { --tone: var(--coral); --on: var(--ink); }
+  .t-courses { --tone: var(--sun); --on: var(--ink); }
+  .t-tools { --tone: var(--lilac); --on: var(--ink); }
 
-  .empty { padding: 32px 24px; background: var(--white); box-shadow: inset 0 0 0 2px var(--muted); text-align: center; color: var(--muted); }
+  .library { padding-bottom: 80px; }
+  .topics { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 16px 0; }
+  .topics ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .topics a { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 100%; min-height: 48px; padding: 10px 14px; background: var(--tone); color: var(--on); font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .topics a:hover { background: var(--ink); color: var(--paper); }
+  .topics a:focus-visible { position: relative; z-index: 1; }
 
+  .group { padding-top: 32px; padding-bottom: 24px; scroll-margin-top: 72px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 18px; }
+  h2 { font-size: 30px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+  .head p { font-size: 15px; color: var(--ink-2); }
+  .up { display: none; font-size: 13px; font-weight: 700; color: var(--accent); padding: 8px 0; }
+
+  .grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { position: relative; display: flex; flex-direction: column; background: var(--card); border-top: 10px solid var(--tone); padding: 20px 20px 14px; color: var(--ink); }
+  .card:has(h3 a:hover) { box-shadow: inset 0 0 0 3px var(--ink); }
+  .kind { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+  h3 { font-size: 18px; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; margin-bottom: 8px; text-wrap: balance; }
+  h3 a::after { content: ''; position: absolute; inset: 0; } /* the whole card opens the resource */
+  .card p { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin-bottom: 12px; }
+  .link { font-size: 14px; font-weight: 700; color: var(--accent); }
+  .nb { white-space: nowrap; }
+
+  details { position: relative; z-index: 1; margin-top: 8px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: 8px 0; }
+  summary:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--sun); }
+  details .audience { color: var(--muted); font-weight: 600; }
+  .more { list-style: none; margin-bottom: 8px; }
+  .more a { display: block; padding: 6px 0; font-weight: 700; color: var(--accent); }
+  .more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .visually-hidden { position: absolute; clip: rect(0 0 0 0); width: 1px; height: 1px; overflow: hidden; }
+
+  .empty { padding: 32px 24px; margin: 50px 0 80px; background: var(--white); box-shadow: inset 0 0 0 2px var(--muted); text-align: center; color: var(--muted); }
+
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } .topics a { padding: 10px; font-size: 13px; } }
   @media (max-width: 720px) {
     h1 { font-size: 40px; }
+    .topics { position: static; }
+    .topics ul { grid-template-columns: 1fr 1fr; }
+    .topics li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .topics a { padding: 10px 14px; font-size: 14px; }
+    .group { scroll-margin-top: 0; padding-top: 24px; }
+    .up { display: inline-block; margin-left: auto; }
+    .group:first-of-type .up { display: none; } /* the topics are still in view */
+    .head p { order: 1; flex-basis: 100%; }
     .grid { grid-template-columns: 1fr; }
   }
+  @media (prefers-reduced-motion: no-preference) { :global(html) { scroll-behavior: smooth; } }
 </style>

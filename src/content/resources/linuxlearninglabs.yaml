@@ -1,4 +1,6 @@
 title: LinuxLearningLabs
+summary: '68 guided, auto-graded labs in a simulated Red Hat shell that runs in the browser.'
+topic: linux
 description: >-
   Hands-on Linux command-line practice in a simulated Red Hat Enterprise Linux
   shell, right in the browser. 68 guided, auto-graded labs across nine topic
