@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './reset.css';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/archivo/wdth.css';
 
 body {
   font-family: var(--font-sans);
@@ -8,16 +9,34 @@ body {
   background: var(--page);
   color: var(--ink);
   font-feature-settings: 'cv11', 'ss01';
+  /* Identity colors default to ink; BaseLayout sets data-identity per page. */
+  --id-bg: var(--ink);
+  --id-fg: var(--paper);
+  --id-chip-bg: var(--sun);
+  --id-chip-fg: var(--ink);
+  --id-art: var(--coral);
+  --id-alt: var(--sun);
+}
+/* --id-art and --id-alt are the outer and inner rings of the header-band arcs. */
+body[data-identity='speaking'] { --id-bg: var(--violet); --id-fg: var(--white); --id-chip-bg: var(--sun); --id-chip-fg: var(--ink); --id-art: var(--sun); --id-alt: var(--coral); }
+body[data-identity='writing']  { --id-bg: var(--coral);  --id-fg: var(--ink);   --id-chip-bg: var(--ink); --id-chip-fg: var(--paper); --id-art: var(--violet); --id-alt: var(--sun); }
+body[data-identity='teaching'] { --id-bg: var(--teal);   --id-fg: var(--ink);   --id-chip-bg: var(--ink); --id-chip-fg: var(--paper); --id-art: var(--sun); --id-alt: var(--violet); }
+body[data-identity='research'] { --id-bg: var(--sun);    --id-fg: var(--ink);   --id-chip-bg: var(--ink); --id-chip-fg: var(--paper); --id-art: var(--coral); --id-alt: var(--violet); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
+select:focus-visible,
 [role='button']:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--sun);
 }
 
 .container {
@@ -30,14 +49,91 @@ textarea:focus-visible,
   position: absolute;
   top: -100px;
   left: 12px;
-  background: var(--ink);
-  color: var(--page);
+  background: var(--sun);
+  color: var(--ink);
   padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  font-weight: 700;
+  font-weight: 800;
   z-index: 100;
 }
 .skip-link:focus { top: 12px; }
+
+/*
+ * Full-bleed color band for page headers. The element stays inside the
+ * container; border-image paints its fill out to both viewport edges without
+ * adding scrollable overflow.
+ *
+ * Corner art: each identity has its own shape, so a page is not identified by
+ * color alone. Every shape is hinged on the top-right corner and drawn on a
+ * 3 x 3 grid inside one square (--arc). Tiers run from the outside in:
+ * --id-art, paper, --id-alt.
+ *   speaking  concentric quarter arcs
+ *   writing   angular stripes (concentric corner triangles at 45 degrees)
+ *   teaching  steps
+ *   research  points
+ * The square steps down with the viewport so the art never sits under the
+ * headline. Curved and angled stops sit a fraction of a percent apart so the
+ * edges are antialiased instead of jagged.
+ */
+.cb-band {
+  --arc: 280px;
+  position: relative;
+  background: var(--id-bg);
+  color: var(--id-fg);
+  border-image: conic-gradient(var(--id-bg) 0 0) fill 0 / 0 / 0 100vw;
+  isolation: isolate;
+}
+.cb-band::before {
+  --cell: calc(var(--arc) / 3);
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  width: var(--arc);
+  /* A band shorter than the art clips it at the band's bottom edge. Every layer
+     below is sized from --arc, not from this box, so clipping never distorts it. */
+  height: min(var(--arc), 100%);
+}
+body[data-identity='speaking'] .cb-band::before {
+  background: radial-gradient(circle var(--arc) at 100% 0,
+    var(--id-alt) 0 33.1%, var(--paper) 33.5% 66.4%, var(--id-art) 66.8% 99.6%, transparent 100%)
+    top right / var(--arc) var(--arc) no-repeat;
+}
+body[data-identity='writing'] .cb-band::before {
+  /* On a "to bottom left" gradient, 50% is the diagonal of the square. */
+  background: linear-gradient(to bottom left,
+    var(--id-alt) 0 16.55%, var(--paper) 16.75% 33.2%, var(--id-art) 33.4% 49.9%, transparent 50.1%)
+    top right / var(--arc) var(--arc) no-repeat;
+}
+body[data-identity='teaching'] .cb-band::before {
+  background:
+    conic-gradient(var(--id-art) 0 0) top right / var(--arc) var(--cell) no-repeat,
+    conic-gradient(var(--paper) 0 0) right 0 top var(--cell) / calc(var(--cell) * 2) var(--cell) no-repeat,
+    conic-gradient(var(--id-alt) 0 0) right 0 top calc(var(--cell) * 2) / var(--cell) var(--cell) no-repeat;
+}
+body[data-identity='research'] .cb-band::before {
+  /* The grid uses --id-alt (violet): nine coral points are too faint on sun. */
+  background:
+    radial-gradient(circle closest-side, var(--id-art) 0 74%, transparent 76%) right var(--cell) top var(--cell) / var(--cell) var(--cell) no-repeat,
+    radial-gradient(circle closest-side, var(--paper) 0 74%, transparent 76%) right 0 top calc(var(--cell) * 2) / var(--cell) var(--cell) no-repeat,
+    radial-gradient(circle closest-side, var(--id-alt) 0 70%, transparent 72%) top right / var(--cell) var(--cell);
+}
+.cb-band > * { position: relative; }
+@media (max-width: 1100px) { .cb-band { --arc: 200px; } }
+@media (max-width: 860px) { .cb-band { --arc: 96px; } }
+
+/* Kicker chip that reads on any identity band */
+.cb-kicker {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font-weight: 800;
+  background: var(--id-chip-bg);
+  color: var(--id-chip-fg);
+  padding: 6px 10px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -49,12 +145,38 @@ textarea:focus-visible,
 /* Prose styles for blog posts */
 .prose { font-size: 18px; line-height: 1.7; max-width: 65ch; }
 .prose > * + * { margin-top: 1.2em; }
-.prose h2 { font-size: 28px; font-weight: 800; letter-spacing: -.02em; margin-top: 1.6em; }
-.prose h3 { font-size: 22px; font-weight: 800; letter-spacing: -.015em; margin-top: 1.4em; }
-.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.prose code { background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; font-size: 0.92em; }
-.prose pre { background: var(--ink); color: var(--page); padding: 18px 20px; border-radius: var(--radius-md); overflow-x: auto; }
+.prose h2 { font-size: 28px; font-weight: 800; letter-spacing: -.015em; margin-top: 1.6em; }
+.prose h3 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; margin-top: 1.4em; }
+.prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.prose a:hover { background: var(--sun); color: var(--ink); text-decoration: none; }
+.prose code { background: var(--lilac); padding: 1px 6px; font-size: 0.92em; }
+.prose pre { background: var(--ink); color: var(--paper); padding: 18px 20px; overflow-x: auto; border-left: 8px solid var(--coral); }
 .prose pre code { background: transparent; padding: 0; color: inherit; }
-.prose blockquote { border-left: 3px solid var(--accent); padding-left: 18px; font-style: italic; color: var(--ink-2); }
+.prose blockquote { background: var(--butter); border-left: 8px solid var(--sun); padding: 14px 18px; font-style: italic; color: var(--ink-2); }
 .prose ul, .prose ol { padding-left: 22px; }
 .prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--violet); }
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  outline: 10px solid var(--paper);
+  box-shadow: 18px 18px 0 0 var(--lilac);
+}
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.prose th, .prose td {
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th { background: var(--ink); color: var(--paper); font-weight: 700; }
+.prose tbody tr:nth-child(even) td { background: rgba(21, 17, 13, 0.05); }

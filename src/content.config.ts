@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { TOPIC_IDS } from './data/resource-topics';
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
@@ -74,7 +75,7 @@ const courses = defineCollection({
   schema: z.object({
     code: z.string(),
     title: z.string(),
-    institution: z.enum(['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake Tech', 'Wayne CC']),
+    institution: z.enum(['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake Tech', 'Wayne CC', 'East Carolina University', 'Point University']),
     level: z.enum(['Associate', 'Bachelor', 'Graduate', 'Honors']),
     lastTaught: z.string(),
     description: z.string(),
@@ -110,12 +111,33 @@ const resources = defineCollection({
   loader: glob({ pattern: '**/*.{json,yaml,yml}', base: './src/content/resources' }),
   schema: z.object({
     title: z.string(),
+    // One sentence, always visible on the card. `description` opens under "Details".
+    summary: z.string().max(120),
+    topic: z.enum(TOPIC_IDS),
     description: z.string(),
     url: z.string().url(),
+    // Label for the primary `url` link (defaults to "View resource").
+    urlLabel: z.string().default('View resource'),
+    // Additional artifacts on the same card (e.g. a slide deck alongside a
+    // handout), listed under "Details".
+    links: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
     kind: z.enum(['Study Guide', 'Guide', 'Template', 'Tool', 'Dataset', 'Repository']),
     audience: z.string().optional(),
     order: z.number().default(99),
   }),
 });
 
-export const collections = { posts, speakingTopics, testimonials, talksGiven, courses, press, career, resources };
+// Written by scripts/fetch-linkedin.mjs (scheduled GitHub Action), not by hand.
+const linkedinPosts = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/linkedin-posts' }),
+  schema: ({ image }) =>
+    z.object({
+      url: z.string().url(),
+      date: z.coerce.date(),
+      text: z.string(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+    }),
+});
+
+export const collections = { posts, speakingTopics, testimonials, talksGiven, courses, press, career, resources, linkedinPosts };

@@ -7,7 +7,7 @@ export default defineConfig({
     baseURL: 'http://localhost:4321',
   },
   webServer: {
-    command: 'npx serve dist/client --listen 4321 --no-clipboard',
+    command: 'npx serve dist --listen 4321 --no-clipboard',
     url: 'http://localhost:4321',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

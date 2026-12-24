@@ -33,8 +33,9 @@ export const education: EducationEntry[] = [
   { date: 'May 2014', deg: 'B.M.E., Music Education', inst: 'Wingate University' },
 ];
 
-// NOTE (edit spec B3): these entries carry no earned dates or active/lapsed
-// status yet. Once supplied, render each as
+// NOTE (edit spec B3): except for SecAI+ (earned 2026-12-22, valid three
+// years), these entries carry no earned dates or active/lapsed status yet.
+// Once supplied, render each as
 // "Credential name (earned YYYY, expires YYYY)" and move lapsed credentials
 // under a "Previously held" subheading. Do not invent dates.
 export const certifications: string[] = [
@@ -45,6 +46,7 @@ export const certifications: string[] = [
   'Double VCP — Data Center Virtualization & Network Virtualization',
   'VMware Carbon Black Endpoint Protection 2020',
   'Fortinet FortiGate 7.4 Operator',
+  'CompTIA SecAI+ (earned 2026, expires 2029)',
   'CompTIA Network+ ce',
 ];
 
@@ -76,6 +78,7 @@ export const service: ServiceEntry[] = [
       'member since 2025; authored the Curriculum Management and Program Review Committee charter, its RACI model, and program evaluation instruments aligned to SACSCOC and NC Community College System standards',
   },
   { years: '2026 – 2027', body: 'Faculty Readiness Chair, Canvas Implementation Taskforce, Central Piedmont Community College' },
+  { years: '2027 – 2029', body: 'ACI (Academic Continuous Improvement) Committee Member, Central Piedmont Community College' },
   {
     years: '2017 – present',
     body: 'Advisory Board member, Highland School of Technology (Gastonia, NC)',

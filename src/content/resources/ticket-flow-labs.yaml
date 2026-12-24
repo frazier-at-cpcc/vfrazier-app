@@ -1,0 +1,8 @@
+title: 'Ticket-Flow Lab Conversion Template'
+summary: 'A template that turns step-by-step IT labs into realistic support tickets, with a rubric.'
+topic: courses
+description: Convert "configure this" IT labs into realistic ticket scenarios — same lab environment, different framing. A blank template, three worked examples (networking, security, IT support), a five-step conversion procedure, and a rubric weighted toward diagnosis and documentation.
+url: https://vfrazier.app/resources/ticket-flow-labs
+kind: Template
+audience: IT curriculum faculty
+order: 6

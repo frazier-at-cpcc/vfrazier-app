@@ -1,0 +1,15 @@
+title: 'Proxmox VE 9 Workshop Slides and Lessons (NITIC)'
+summary: 'Ten browser lessons and 20 PDFs from a three-day workshop on virtualization and backups.'
+topic: linux
+description: >-
+  Interactive lessons and slide decks from my three-day NITIC workshop on
+  Proxmox VE 9.2 and Proxmox Backup Server 4.2. The 10 browser lessons and 20
+  PDFs cover architecture, repositories, installation, the web interface, users
+  and permissions, virtual machines and containers, storage, backups,
+  networking, the command line, clustering, and high availability, plus a
+  closing homelab lab with storage, single sign-on, and local AI.
+url: https://vfrazier.app/resources/nitic-proxmox
+urlLabel: 'Browse the lessons and slides'
+kind: Study Guide
+audience: IT faculty and Proxmox VE students
+order: 3.6
