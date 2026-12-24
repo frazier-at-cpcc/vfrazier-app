@@ -1,0 +1,1 @@
+import{Q as e}from"./index-Dt1wwxcZ.js";e();

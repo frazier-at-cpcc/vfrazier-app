@@ -1,0 +1,14 @@
+title: 'CompTIA SecAI+ (CY0-001) PBQ Simulations'
+description: >-
+  Thirty interactive performance-based question simulations for CompTIA
+  SecAI+, distributed across the four domains by exam weight. Configure an AI
+  gateway, trace a prompt injection through chatbot logs, close an exposed
+  model server at a simulated Linux command line, set access rules for an
+  agent, and classify systems under the EU AI Act. Each one scores your work
+  instantly, allows unlimited attempts, and explains the solution. Runs in the
+  browser with no account.
+url: https://vfrazier.app/secai-plus-pbqs/
+urlLabel: 'Start practicing'
+kind: Study Guide
+audience: SecAI+ candidates, cybersecurity students, and IT faculty
+order: 0.55

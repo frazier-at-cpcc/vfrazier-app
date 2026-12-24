@@ -1,0 +1,14 @@
+title: 'CompTIA Network+ (N10-009) PBQ Simulations'
+description: >-
+  Thirty interactive performance-based question simulations for CompTIA
+  Network+, distributed across the five domains by exam weight. Configure
+  switches and routers at a simulated command line, write firewall rules,
+  divide a network into subnets, plan Wi-Fi channels, read cable tests and
+  packet captures, and trace faults. Each one scores your work instantly,
+  allows unlimited attempts, and explains the solution. Runs in the browser
+  with no account.
+url: https://vfrazier.app/network-plus-pbqs/
+urlLabel: 'Start practicing'
+kind: Study Guide
+audience: Network+ candidates, networking students, and IT faculty
+order: 0.7

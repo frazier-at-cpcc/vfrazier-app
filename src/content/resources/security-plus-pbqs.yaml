@@ -1,0 +1,14 @@
+title: 'CompTIA Security+ (SY0-801) PBQ Simulations'
+description: >-
+  Forty interactive performance-based question simulations for CompTIA
+  Security+, distributed across the five domains by exam weight. Harden a
+  Linux server and trace attacks through logs at a simulated command line,
+  repair a VPN tunnel, write firewall rules, review code, rank
+  vulnerabilities, and handle evidence. Each one scores your work instantly,
+  allows unlimited attempts, and explains the solution. Runs in the browser
+  with no account.
+url: https://vfrazier.app/security-plus-pbqs/
+urlLabel: 'Start practicing'
+kind: Study Guide
+audience: Security+ candidates, cybersecurity students, and IT faculty
+order: 0.6
