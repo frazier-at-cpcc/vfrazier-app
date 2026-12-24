@@ -68,10 +68,20 @@ in `tokens.css`, so every page (including the standalone resource pages) still r
 - **Edge-to-edge mosaics.** Home speaking cards (2×2) and home teaching cards (3-up) sit with
   zero gap; fills alternate so no two neighbors match. Cards invert to ink on hover.
 - **Bauhaus geometry.** The hero headshot is set in a block collage (quarter circle, half
-  circle, circle) on a sun field. Page header bands carry concentric quarter-arcs hinged on the
-  top-right corner (`.cb-band::before`, one radial gradient): outer ring `--id-art`, then paper,
-  then `--id-alt`, with the band color at the center. They are 280px wide, 200px at 1100px
-  and below, and 96px at 860px and below, so they never sit under the headline.
+  circle, circle) on a sun field.
+- **Identity shapes.** Each identity has a shape as well as a color, so a page header is not
+  identified by color alone. Speaking has concentric quarter arcs, writing has angular stripes,
+  teaching has steps, and research has points. The arcs stand for sound leaving a stage, the
+  stripes for the slant of handwriting, the steps for a learner's progression, and the points
+  for data. Page header bands carry the shape in a square hinged on the top-right corner
+  (`.cb-band::before`). Every shape is drawn on a 3 × 3 grid of that square, and its tiers run
+  from the outside in: `--id-art`, paper, `--id-alt`. The research points are the exception.
+  Their grid is violet (`--id-alt`), because nine coral points are too faint on sun.
+- **One angle.** Angular stripes run at 45 degrees. No other angle is used.
+- **Art size.** The square is 280px wide, 200px at 1100px and below, and 96px at 860px and
+  below, so it never sits under the headline. A band shorter than the square clips the art at
+  the band's bottom edge. On `/about` the square is sized to the gutter beside the photo, and
+  it is hidden from 861px to 1215px, where that gutter is too narrow to hold it.
 - **The four-block stripe** (violet | sun | coral | teal) is the brand signature: top of every
   page and the footer edge.
 - **Logo mark** (`src/assets/logo.svg`, rendered by `BrandMark.astro`; copied to
