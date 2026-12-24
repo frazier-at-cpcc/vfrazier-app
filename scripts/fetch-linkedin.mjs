@@ -79,7 +79,11 @@ function clean(text) {
 }
 
 async function main() {
-  if (isLive && !cookie) return fail('LINKEDIN_LI_AT is not set.');
+  if (isLive && !cookie) {
+    // Until the secret exists, a scheduled run is a no-op rather than a failure email every third day.
+    if (process.env.GITHUB_EVENT_NAME === 'schedule') return console.log('::warning::LINKEDIN_LI_AT is not set, so no posts were fetched.');
+    return fail('LINKEDIN_LI_AT is not set.');
+  }
 
   // CHROMIUM_PATH lets a machine with its own Chromium skip `playwright install`.
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});

@@ -81,9 +81,9 @@ functions/
   _middleware.ts    301 redirects alternate hosts → vfrazier.app
   api/book.ts       Booking form handler (Resend + Turnstile)
   api/book.test.ts  Unit tests for the handler
-.github/workflows/  notify-resources.yml, linkedin-posts.yml (scheduled LinkedIn scrape)
 public/             cv.pdf, favicon, og-default.png (served as-is)
 scripts/            render-og.mjs, render-cv-pdf.mjs (Playwright/Chromium renderers)
+.github/workflows/  notify-resources.yml, linkedin-posts.yml (scheduled LinkedIn scrape)
 docs/superpowers/   Design spec + implementation plan
 ```
 
