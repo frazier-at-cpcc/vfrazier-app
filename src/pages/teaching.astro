@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntries } from 'astro:content';
 import { professionalDevelopmentTeaching } from '../data/professional-development';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -36,6 +36,9 @@ const institutionsOrder = ['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake
                 <span>{c.data.lastTaught.startsWith('Scheduled') ? c.data.lastTaught : `Last taught: ${c.data.lastTaught}`}</span>
                 {c.data.syllabusUrl && <a href={c.data.syllabusUrl}>Syllabus →</a>}
               </div>
+              {c.data.resources.length > 0 && (
+                <p class="free"><strong>Free resources:</strong>{getEntries(c.data.resources).then((rs) => rs.map((r) => <a href={r.data.url}>{r.data.title}</a>))}</p>
+              )}
             </li>
           ))}
         </ul>
@@ -72,6 +75,8 @@ const institutionsOrder = ['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake
   .level { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
   .desc { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin-top: 6px; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+  .free { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; margin-top: 8px; }
+  .free a { color: var(--violet); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .meta a { color: var(--accent); }
   @media (max-width: 720px) { h1 { font-size: 40px; } }
 </style>

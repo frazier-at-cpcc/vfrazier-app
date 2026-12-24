@@ -1,5 +1,5 @@
 // Browser interface for a set of PBQ simulations. Each set calls run() with its content and page text.
-import { grade, initial, solved, spotKey } from './grade.js';
+import { grade, initial, nextUp, solved, spotKey } from './grade.js';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -9,6 +9,10 @@ const main = $('#main');
 let done = {};
 try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* storage is blocked or damaged: start empty */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch { /* progress lasts for this visit only */ } };
+let last;
+try { last = localStorage.getItem(KEY + ':last'); } catch { /* storage is blocked */ }
+last ||= Object.keys(done).at(-1);
+const keepLast = id => { last = id; try { id ? localStorage.setItem(KEY + ':last', id) : localStorage.removeItem(KEY + ':last'); } catch { /* remembered for this visit only */ } };
 const say = t => { $('#live').textContent = ''; setTimeout(() => $('#live').textContent = t, 50); };
 
 let sim, st, res, shown, log; // current simulation, answers, marks, solution shown, terminal text by task
@@ -18,16 +22,17 @@ const status = s => { const r = done[s.id]; return !r ? 'Not started' : r.b === 
 function home() {
   sim = null;
   document.title = `${name} PBQ Simulations`;
-  const n = SIMS.filter(s => status(s) === 'Complete').length;
+  const isDone = s => status(s) === 'Complete', n = SIMS.filter(isDone).length, up = nextUp(SIMS, isDone, last);
   main.innerHTML = `<header class="hero"><div class="wrap"><h1>${name} PBQ simulations</h1>
     <p>${intro}</p>
-    <p><strong>${n} of ${SIMS.length} complete</strong></p></div></header>
+    <p><strong>${n} of ${SIMS.length} complete</strong></p>
+    ${up ? `<p><a class="go" href="#/${up.id}">${last ? 'Continue' : 'Start'}: ${up.title}</a></p>` : ''}</div></header>
     <div class="wrap">${Object.entries(DOMAINS).map(([d, name]) => `<section class="dom"><div><h2>${name}</h2><p>${WEIGHTS[d]}% of the exam</p></div>
       <ul class="list">${SIMS.filter(s => s.d == d).map(s => `<li><a href="#/${s.id}"><b>${s.title}</b><span>Objective ${s.obj}</span><span>${s.min} min</span><span class="${status(s) === 'Complete' ? 'done' : ''}">${status(s)}</span></a></li>`).join('')}</ul></section>`).join('')}
     <footer><p>Progress is saved in this browser only. No account is required.</p>
     <p>${legal}</p>
     <p><a href="/resources/">More free resources from Frazier Smith</a></p>
-    ${Object.keys(done).length ? '<button data-a="clear">Erase my progress</button>' : ''}</footer></div>`;
+    ${last ? '<button data-a="clear">Erase my progress</button>' : ''}</footer></div>`;
 }
 
 const mark = k => k == null || !res || shown ? '' : `<span class="mark ${res[k] ? 'y' : 'n'}">${res[k] ? '✓ Correct' : '✗ Incorrect'}</span>`;
@@ -54,9 +59,11 @@ function tasks() {
 }
 function result() {
   const v = res && Object.values(res), ok = v && v.filter(Boolean).length, full = v && ok === v.length;
+  const n = SIMS[SIMS.indexOf(sim) + 1];
   $('#result').innerHTML = `<div class="act">${shown ? '' : '<button class="main" data-a="check">Check answers</button><button data-a="solve">Show solution</button>'}<button data-a="reset">Start over</button></div>
     ${shown ? '<p class="score">The solution is displayed. Start over to try the simulation again.</p>' : res ? `<p class="score">${ok} of ${v.length} correct. ${full ? 'This simulation is complete.' : 'Correct the marked items and check again.'}</p>` : ''}
-    ${shown || full ? `<section class="why"><h2>Why this solution works</h2><ul>${sim.why.map(w => `<li>${w}</li>`).join('')}</ul></section>` : ''}`;
+    ${shown || full ? `<section class="why"><h2>Why this solution works</h2><ul>${sim.why.map(w => `<li>${w}</li>`).join('')}</ul></section>` : ''}
+    ${shown || res ? `<p class="onward"><a class="go" href="#/${n ? n.id : ''}">${n ? `Next: ${n.title}` : 'Back to all simulations'}</a></p>` : ''}`;
 }
 function evidence(i = 0) {
   const e = sim.evidence; if (!e) return;
@@ -65,7 +72,7 @@ function evidence(i = 0) {
 function start() { st = initial(sim); res = null; shown = false; log = {}; tasks(); result(); }
 
 function open(s) {
-  sim = s;
+  sim = s; keepLast(s.id);
   document.title = `${s.title} | ${name} PBQ Simulations`;
   const i = SIMS.indexOf(s), p = SIMS[i - 1], n = SIMS[i + 1];
   main.innerHTML = `<nav class="bar" aria-label="Simulations"><div class="wrap"><a href="#/">All simulations</a><span class="sp">${i + 1} of ${SIMS.length}</span>${p ? `<a href="#/${p.id}">Previous</a>` : ''}${n ? `<a href="#/${n.id}">Next</a>` : ''}</div></nav>
@@ -107,7 +114,7 @@ main.addEventListener('click', e => {
   }
   else if (a === 'solve') { st = solved(sim); shown = true; tasks(); result(); $('[data-a=reset]').focus(); say('The solution is displayed.'); }
   else if (a === 'reset') { start(); main.focus({ preventScroll: true }); scrollTo(0, 0); say('The simulation is reset.'); }
-  else if (a === 'clear') { done = {}; save(); home(); say('Your progress is erased.'); }
+  else if (a === 'clear') { done = {}; save(); keepLast(null); home(); say('Your progress is erased.'); }
 });
 main.addEventListener('input', e => {
   const f = e.target.dataset.f; if (!f) return;

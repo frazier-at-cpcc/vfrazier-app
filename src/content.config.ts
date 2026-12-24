@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { TOPIC_IDS } from './data/resource-topics';
 
@@ -19,6 +19,7 @@ const posts = defineCollection({
         'Notes',
       ]),
       heroImage: image().optional(),
+      resources: z.array(reference('resources')).default([]), // shown under the post
       draft: z.boolean().default(false),
     }),
 });
@@ -80,6 +81,7 @@ const courses = defineCollection({
     lastTaught: z.string(), // a term, or 'Scheduled for <term>' for a course that has not started
     description: z.string().optional(),
     syllabusUrl: z.string().url().optional(),
+    resources: z.array(reference('resources')).default([]), // linked under the course on /teaching
     current: z.boolean().default(false), // lists the course first, and on the home page
   }),
 });

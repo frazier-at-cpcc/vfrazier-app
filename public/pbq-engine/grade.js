@@ -56,3 +56,9 @@ export function grade(sim, st) {
   }
   return r;
 }
+
+// The simulation to continue with: the last one opened, or the first unfinished one after it. Undefined when all are complete.
+export const nextUp = (sims, complete, last) => {
+  const i = Math.max(0, sims.findIndex(s => s.id === last));
+  return [...sims.slice(i), ...sims.slice(0, i)].find(s => !complete(s));
+};

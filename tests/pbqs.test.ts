@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import * as network from '../public/network-plus-pbqs/sims.js';
 import * as secai from '../public/secai-plus-pbqs/sims.js';
 import * as security from '../public/security-plus-pbqs/sims.js';
-import { fieldsOf, grade, initial, solved, spotKey } from '../public/pbq-engine/grade.js';
+import { fieldsOf, grade, initial, nextUp, solved, spotKey } from '../public/pbq-engine/grade.js';
 import { bash, sha256 } from '../public/pbq-engine/bash.js';
 import { ios } from '../public/network-plus-pbqs/shells.js';
 import { createHash } from 'node:crypto';
@@ -45,6 +45,11 @@ it('accepts any spelling of an IPv6 answer, except where the shortest form is re
   const s = network.SIMS.find((x) => x.tasks.some((t) => fieldsOf(t).some((f) => f.id === 'll'))), st = solved(s);
   for (const [v, ok] of [['fe80:0000:0000:0000:0253:00ff:fe1a:2b3c', true], ['FE80::0253:00ff:fe1a:2b3c', true], ['fe80::253:ff:fe1a:2b3d', false], ['fe80::253::fe1a', false], ['', false]]) expect(grade(s, { ...st, ll: v }).ll).toBe(ok);
   expect(grade(s, { ...st, short: '2001:db8:0:a0:0:0:0:c15' }).short).toBe(false);
+});
+
+it('continues at the last simulation opened, then the next unfinished one', () => {
+  const sims = ['a', 'b', 'c'].map((id) => ({ id })), go = (done, last) => nextUp(sims, (s) => done.includes(s.id), last)?.id;
+  expect([go([], null), go([], 'b'), go(['b'], 'b'), go(['c'], 'c'), go(['a', 'b', 'c'], 'c'), go([], 'gone')]).toEqual(['a', 'b', 'c', 'a', undefined, 'a']);
 });
 
 describe('Linux shell', () => {
