@@ -1,9 +1,11 @@
-import { SIMS, DOMAINS, WEIGHTS } from './sims.js';
+// Browser interface for a set of PBQ simulations. Each set calls run() with its content and page text.
 import { grade, initial, solved } from './grade.js';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const main = $('#main'), KEY = 'network-plus-pbqs';
+
+export function run({ SIMS, DOMAINS, WEIGHTS, key: KEY, name, intro, legal }) {
+const main = $('#main');
 let done = {};
 try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* storage is blocked or damaged: start empty */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch { /* progress lasts for this visit only */ } };
@@ -15,15 +17,15 @@ const status = s => { const r = done[s.id]; return !r ? 'Not started' : r.b === 
 
 function home() {
   sim = null;
-  document.title = 'Network+ PBQ Simulations';
+  document.title = `${name} PBQ Simulations`;
   const n = SIMS.filter(s => status(s) === 'Complete').length;
-  main.innerHTML = `<header class="hero"><div class="wrap"><h1>Network+ PBQ simulations</h1>
-    <p>Thirty practice simulations cover the five domains of CompTIA Network+ <span class="nb">(N10-009)</span>. Each one gives you a scenario and the tools to complete it, such as a switch command line, a firewall rule table, or a site survey. You have unlimited attempts, and every simulation includes a solution with an explanation.</p>
+  main.innerHTML = `<header class="hero"><div class="wrap"><h1>${name} PBQ simulations</h1>
+    <p>${intro}</p>
     <p><strong>${n} of ${SIMS.length} complete</strong></p></div></header>
     <div class="wrap">${Object.entries(DOMAINS).map(([d, name]) => `<section class="dom"><div><h2>${name}</h2><p>${WEIGHTS[d]}% of the exam</p></div>
       <ul class="list">${SIMS.filter(s => s.d == d).map(s => `<li><a href="#/${s.id}"><b>${s.title}</b><span>Objective ${s.obj}</span><span>${s.min} min</span><span class="${status(s) === 'Complete' ? 'done' : ''}">${status(s)}</span></a></li>`).join('')}</ul></section>`).join('')}
     <footer><p>Progress is saved in this browser only. No account is required.</p>
-    <p>These original practice items follow the published exam objectives. They are not actual exam questions. CompTIA and Network+ are trademarks of CompTIA, Inc., and Cisco and IOS are trademarks of Cisco Systems, Inc. Neither company reviewed or endorsed this site.</p>
+    <p>${legal}</p>
     <p><a href="/resources/">More free resources from Frazier Smith</a></p>
     ${Object.keys(done).length ? '<button data-a="clear">Erase my progress</button>' : ''}</footer></div>`;
 }
@@ -33,7 +35,8 @@ function control(f, name) {
   const v = st[f.id], at = `data-f="${f.id}" ${name ? `aria-label="${esc(name)}"` : `id="f-${f.id}"`}`;
   if (f.kind === 'toggle') return `<span class="tog"><input type="checkbox" role="switch" ${at} ${v ? 'checked' : ''}><span>${v ? 'On' : 'Off'}</span></span>`;
   if (f.kind === 'text') return `<input type="text" ${at} value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
-  return `<select ${at}>${v ? '' : '<option value="">Select</option>'}${f.options.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  // A closed select cannot wrap, so the visible text is a copy that can.
+  return `<span class="pick"><select ${at}>${v ? '' : '<option value="">Select</option>'}${f.options.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select><span aria-hidden="true">${esc(v || 'Select')}</span></span>`;
 }
 const goals = t => t.goals.map(g => { const y = g.test(st[t.id]); return `<li class="${y ? 'y' : ''}">${g.label}<span class="sr">${y ? ' (done)' : ' (not done)'}</span></li>`; }).join('');
 const VIEW = {
@@ -63,7 +66,7 @@ function start() { st = initial(sim); res = null; shown = false; log = {}; tasks
 
 function open(s) {
   sim = s;
-  document.title = `${s.title} | Network+ PBQ Simulations`;
+  document.title = `${s.title} | ${name} PBQ Simulations`;
   const i = SIMS.indexOf(s), p = SIMS[i - 1], n = SIMS[i + 1];
   main.innerHTML = `<nav class="bar" aria-label="Simulations"><div class="wrap"><a href="#/">All simulations</a><span class="sp">${i + 1} of ${SIMS.length}</span>${p ? `<a href="#/${p.id}">Previous</a>` : ''}${n ? `<a href="#/${n.id}">Next</a>` : ''}</div></nav>
     <div class="wrap sim"><div class="ticket"><h1>${s.title}</h1><p class="meta">${DOMAINS[s.d]}, objective ${s.obj}<br>Suggested time: ${s.min} minutes</p>${s.brief}</div>
@@ -111,6 +114,7 @@ main.addEventListener('input', e => {
   const box = e.target.type === 'checkbox';
   st[f] = box ? e.target.checked : e.target.value;
   if (box) e.target.nextElementSibling.textContent = st[f] ? 'On' : 'Off';
+  if (e.target.tagName === 'SELECT') e.target.nextElementSibling.textContent = st[f] || 'Select';
   edited();
 });
 const past = []; let at = 0;
@@ -135,3 +139,4 @@ main.addEventListener('dragend', () => { drag = null; $$('.over').forEach(x => x
 $('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); }); // the hash is reserved for routing
 addEventListener('hashchange', route);
 route();
+}
