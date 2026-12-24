@@ -127,11 +127,14 @@ Key schema notes (see `content.config.ts` for the authoritative list):
   omit it when a role has no verified specifics beyond title/org.
 - **testimonials** `initials` must be 1–3 uppercase letters; `placeholder: true`
   renders the dashed empty-state card.
-- **resources** `kind` is an enum (`Study Guide`, `Guide`, `Template`, `Tool`,
+- **resources** need a `topic` (an id from `src/data/resource-topics.ts`, which sets the
+  groups and jump bar on `/resources`) and a `summary` (one sentence, 120 characters at
+  most). The full `description` opens under "Details" and goes in the update email. Quote
+  or fold (`>-`) any text that contains ` #`, or YAML drops the rest. `kind` is an enum (`Study Guide`, `Guide`, `Template`, `Tool`,
   `Dataset`, `Repository`) — `Study Guide` is student exam-prep material,
   `Guide` is faculty/practitioner-facing guidance; `audience` is optional free
   text shown as "For: …" on the card. Optional `links` (label + url list) puts
-  multiple artifacts on one card (e.g. a handout plus its slide deck);
+  multiple artifacts on one card (e.g. a handout plus its slide deck), under "Details";
   `urlLabel` renames the primary link (default "View resource").
 
 Empty collections render fallback empty-state UI — the site never blank-errors on

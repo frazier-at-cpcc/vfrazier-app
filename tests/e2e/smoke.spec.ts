@@ -44,3 +44,18 @@ test('404 page renders for unknown URL', async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.getByText('404')).toBeVisible();
 });
+
+test('resources page lists every card once under its topic', async ({ page, request }) => {
+  const all = await (await request.get('/resources.json')).json();
+  await page.goto('/resources/');
+  await expect(page.locator('.card')).toHaveCount(all.length);
+  const links = page.getByRole('navigation', { name: 'Resource topics' }).getByRole('link');
+  for (const link of await links.all()) {
+    await link.click();
+    await expect(page.locator(new URL(page.url()).hash)).toBeInViewport();
+  }
+  const card = page.locator('.card', { hasText: 'SecAI+ (CY0-001) Course Notes' });
+  await expect(card.getByRole('link', { name: /Domain 1/ })).toBeHidden();
+  await card.locator('summary').click();
+  await expect(card.getByRole('link', { name: /Domain 1/ })).toBeVisible();
+});

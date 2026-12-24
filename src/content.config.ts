@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { TOPIC_IDS } from './data/resource-topics';
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
@@ -110,13 +111,15 @@ const resources = defineCollection({
   loader: glob({ pattern: '**/*.{json,yaml,yml}', base: './src/content/resources' }),
   schema: z.object({
     title: z.string(),
+    // One sentence, always visible on the card. `description` opens under "Details".
+    summary: z.string().max(120),
+    topic: z.enum(TOPIC_IDS),
     description: z.string(),
     url: z.string().url(),
     // Label for the primary `url` link (defaults to "View resource").
     urlLabel: z.string().default('View resource'),
     // Additional artifacts on the same card (e.g. a slide deck alongside a
-    // handout). When present, the card renders a row of labeled links
-    // instead of being one big anchor.
+    // handout), listed under "Details".
     links: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
     kind: z.enum(['Study Guide', 'Guide', 'Template', 'Tool', 'Dataset', 'Repository']),
     audience: z.string().optional(),
