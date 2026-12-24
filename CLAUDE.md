@@ -163,6 +163,8 @@ full rules, palette, and contrast table are in
   square corners (the `--shadow-*` and `--radius-*` tokens are none/0).
 - Coral and teal carry ink text only; violet carries white/paper only.
 - Archivo Variable (wide, 800–900) for `h1`–`h3`; Inter for body. No dark mode (spec §9).
+- Diagrams follow §8 of the colorblock spec: a concept keeps one fill for a whole course, each
+  course binds its concepts in a concept ledger, and a script checks the ledger.
 - Logo: `src/assets/logo.svg` (rendered by `BrandMark.astro`, copied to
   `public/favicon.svg`). Re-run `npm run og` if it changes.
 
