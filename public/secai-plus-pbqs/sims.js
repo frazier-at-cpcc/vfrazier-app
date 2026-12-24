@@ -12,7 +12,7 @@ export const SIMS = [
 /* ================= 1. Basic AI concepts related to cybersecurity ================= */
 {
   id: 'ai-types', d: 1, obj: '1.1', min: 7, title: 'Match AI techniques to security needs',
-  brief: '<p>A security operations center (SOC) is planning six projects that use AI. Select the technique that fits each requirement. Then select the method that adapts each model.</p>',
+  brief: '<p>A security operations center (SOC) is planning seven projects that use AI. Select the technique that fits each requirement. Then select the method that adapts each model.</p>',
   tasks: [
     pick('a', 'Project worksheet', ['Requirement', 'Technique'], ['Deep learning', 'Generative adversarial network', 'Hosted large language model', 'Reinforcement learning', 'Small language model', 'Statistical learning', 'Unsupervised learning'], [
       ['An auditor must see the weight of each of the six inputs to a fraud score. Only 900 labeled records exist.', 'Statistical learning'],
@@ -310,7 +310,7 @@ export const SIMS = [
       ['Show that someone edited a record, because each record contains the hash of the previous record.', 'Hash chain'],
       ['Prevent anyone from deleting a record during the retention period.', 'Write-once storage'],
       ['Alert when one key sends far more requests than usual.', 'Rate monitoring']])],
-  why: ['The key <code>in-21c9</code> normally comes from 10.20.1.22 during the day. From 02:10 to 02:13, it came from 198.51.100.77 with 8,000 input tokens and 4,000 output tokens in each request.', 'The 40 requests used 320,000 input tokens and 160,000 output tokens. The cost is $3.20 plus $4.80, or $8.00, in less than four minutes. At the same rate, a full day costs more than $3,000.', 'The stolen key had no quota. A daily limit and a cap on output tokens keep a future loss small.', 'One key for each application made it possible to revoke this key without an effect on the help desk.', 'Prompts often contain passwords and personal data. Sanitization protects confidentiality, and a hash chain or write-once storage protects integrity.']
+  why: ['The key <code>in-21c9</code> normally comes from 10.20.1.22 during the day. From 02:10 to 02:13, it came from 198.51.100.77 with 8,000 input tokens and 4,000 output tokens in each request.', 'The 40 requests used 320,000 input tokens and 160,000 output tokens. The cost is $3.20 plus $4.80, or $8.00, in less than four minutes. At the same rate, a full day costs more than $3,000.', 'The stolen key had no quota. A daily limit and a cap on output tokens keep a future loss small.', 'The intern portal had its own key, so the team could revoke it without an effect on the help desk.', 'Prompts often contain passwords and personal data. Sanitization protects confidentiality, and a hash chain or write-once storage protects integrity.']
 },
 {
   id: 'prompt-attack', d: 2, obj: '2.6', min: 10, title: 'Investigate a chatbot that revealed a secret',
@@ -382,7 +382,7 @@ export const SIMS = [
 },
 {
   id: 'anomaly-detection', d: 3, obj: '3.1', min: 8, title: 'Tune an anomaly detector for logins',
-  brief: '<p>A detector gives each login a score from 0 to 1. A higher score means a more unusual login. Analysts investigated the 12 events with the highest scores and recorded a verdict for each.</p><p>Complete the table for three possible thresholds. An event creates an alert if its score is equal to or above the threshold. Enter numbers without a percent sign.</p>',
+  brief: '<p>A detector gives each login a score from 0 to 1. A higher score means a more unusual login. Analysts investigated the 12 events with the highest scores from one day and recorded a verdict for each.</p><p>Complete the table for three possible thresholds. An event creates an alert if its score is equal to or above the threshold. Enter numbers without a percent sign.</p>',
   evidence: [
     { tab: 'Scored events', html: table(['Event', 'Score', 'Verdict'], [['L1', '0.96', 'Attack'], ['L2', '0.91', 'Attack'], ['L3', '0.84', 'Benign: administrator on a business trip'], ['L4', '0.79', 'Attack'], ['L5', '0.66', 'Benign: new laptop'], ['L6', '0.61', 'Attack'], ['L7', '0.48', 'Benign'], ['L8', '0.44', 'Benign'], ['L9', '0.41', 'Benign'], ['L10', '0.37', 'Benign'], ['L11', '0.33', 'Benign'], ['L12', '0.30', 'Benign']]) },
     { tab: 'Requirement', html: '<p>The team must detect all four attacks. The team can investigate at most eight alerts per day.</p>' }],
@@ -431,7 +431,7 @@ export const SIMS = [
       { t: 'The meeting began at 10:00.' },
       { t: 'The money was to go to a bank account that the company had never used.', bad: true },
       { t: 'The CFO gave a phone number to call for confirmation.', bad: true }] },
-    { type: 'order', id: 'o', title: 'Response', items: ['End the call and make no payment', 'Call the CFO at the number in the company directory', 'Report the false request to the security team', 'Save the invitation and the recording as evidence', 'Use the case in the next training session'] },
+    { type: 'order', id: 'o', title: 'Response', items: ['End the call and make no payment', 'Call the CFO at the number in the company directory', 'Save the evidence and report the false request to the security team', 'Use the case in the next training session'] },
     pick('a', 'Controls', ['Weakness', 'Control'], ['Identity check with manager approval', 'Passkeys (FIDO2)', 'Two approvals and a waiting period', 'Verification callback'], [
       ['A familiar voice is accepted as proof of identity for a payment.', 'Verification callback'], ['One employee can send a large payment alone.', 'Two approvals and a waiting period'], ['A caller persuades the help desk to reset multifactor authentication.', 'Identity check with manager approval'], ['A convincing page collects a password and a one-time code.', 'Passkeys (FIDO2)']]),
     pick('b', 'Terms', ['Description', 'Term'], ['Automated data correlation', 'Deepfake', 'Disinformation', 'Misinformation', 'Obfuscation'], [
@@ -454,7 +454,7 @@ export const SIMS = [
       ['An agent reads public code and finds a forgotten test server and a leaked key.', 'Attack vector discovery'],
       ['One operator runs the same intrusion steps against 30 companies at the same time.', 'Automated attack'],
       ['A visitor sends test commands and leaves when the replies of a decoy are inconsistent.', 'Honeypot detection']])],
-  why: ['Three computers contact the AI service. DEV-02 and DEV-05 use <code>code.exe</code>, which is approved. WS-118 uses <code>wsvc.exe</code>, which is not.', 'A request every 30 seconds is too regular for a person. The endpoint log shows a new command one second after each request.', 'The program started from <code>winword.exe</code>, which suggests that a malicious document installed it.', 'A block on all AI services would also stop the developers. The approved-only policy stops unknown programs.', 'AI helps attackers to change code quickly. The program must still start a shell and collect files, so behavior is the more reliable evidence.']
+  why: ['Three computers contact the AI service. DEV-02 and DEV-05 use <code>code.exe</code>, which is approved. WS-118 uses <code>wsvc.exe</code>, which is not.', 'A request every 30 seconds is too regular for a person. The endpoint log shows a command one second after each of the first four requests.', 'The program started from <code>winword.exe</code>, which suggests that a malicious document installed it.', 'A block on all AI services would also stop the developers. The approved-only policy stops unknown programs.', 'AI helps attackers to change code quickly. The program must still start a shell and collect files, so behavior is the more reliable evidence.']
 },
 {
   id: 'agent-approvals', d: 3, obj: '3.3', min: 8, title: 'Set approval rules for a response agent',
@@ -555,7 +555,7 @@ export const SIMS = [
       ['An agent deleted 200 accounts before anyone noticed.', 'Excessive autonomy'],
       ['A public chatbot insults a customer, and the screenshot spreads.', 'Reputational loss']]),
     pick('c', 'Discovery', ['Hidden tool', 'Best source'], ['Endpoint management inventory', 'Expense reports', 'Identity provider records', 'Web gateway logs'], [
-      ['Visits to chatbot websites from office computers', 'Web gateway logs'], ['AI extensions installed in browsers', 'Endpoint management inventory'], ['Outside applications that employees connected to their company accounts', 'Identity provider records'], ['Monthly AI subscriptions that employees paid for themselves', 'Expense reports']]),
+      ['Visits to chatbot websites from office computers', 'Web gateway logs'], ['AI extensions installed in browsers', 'Endpoint management inventory'], ['Outside applications that employees connected to their company accounts', 'Identity provider records'], ['Monthly AI subscriptions that employees bought and claimed as a business cost', 'Expense reports']]),
     { type: 'form', id: 'f', title: 'Response', fields: [
       sel('fix', 'Most effective response to shadow AI', ['Block every AI site and take no other action', 'Offer an approved tool that meets the need, and then block the others', 'Ignore it until an incident occurs'], 'Offer an approved tool that meets the need, and then block the others'),
       sel('exc', 'Way to handle a team that needs another tool', ['A documented exception with an end date', 'A verbal agreement', 'A shared password'], 'A documented exception with an end date')] }],
