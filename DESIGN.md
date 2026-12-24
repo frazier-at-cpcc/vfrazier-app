@@ -206,7 +206,7 @@ components:
 
 vfrazier.app is the portfolio site for Dr. Frazier A. Smith. The site serves four professional identities: speaking, writing, teaching, and research. Speaking invitations are the conversion target.
 
-The colorblock system assigns one color to each identity and uses that color wherever the identity appears. Sections are flat fields of solid color that meet edge to edge. Color separates one block from the next. Corners are square, and no element casts a shadow. The geometry borrows from Bauhaus poster work: quarter circles, half circles, and concentric arcs set against rectangles.
+The colorblock system assigns one color to each identity and uses that color wherever the identity appears. Sections are flat fields of solid color that meet edge to edge. Color separates one block from the next. Corners are square, and no element casts a shadow. The geometry borrows from Bauhaus poster work: quarter circles, half circles, arcs, stripes, steps, and points set against rectangles.
 
 The source of truth for values is `src/styles/tokens.css`. The adopting specification is `docs/superpowers/specs/2026-11-15-colorblock-rebrand.md`. The site has one theme and no dark mode.
 
@@ -223,7 +223,7 @@ The source of truth for values is `src/styles/tokens.css`. The adopting specific
 
 `BaseLayout` maps the page's nav key to a `data-identity` attribute on `<body>`. That attribute sets six custom properties, and the header band and kicker read them. A page takes its color from its nav key and needs no color declarations of its own.
 
-| `data-identity` | `--id-bg` | `--id-fg` | Kicker chip | `--id-art` (outer arc) | `--id-alt` (inner arc) |
+| `data-identity` | `--id-bg` | `--id-fg` | Kicker chip | `--id-art` (outer tier) | `--id-alt` (inner tier) |
 |---|---|---|---|---|---|
 | `speaking` | violet | white | sun with ink text | sun | coral |
 | `writing` | coral | ink | ink with paper text | violet | sun |
@@ -303,9 +303,9 @@ A flat offset block is the one depth device. A solid rectangle of a second color
 
 Every `--radius-*` token is 0. Buttons, cards, inputs, chips, and bands have square corners.
 
-Circles and arcs appear only as deliberate geometry:
+Curved and angled shapes appear only as deliberate geometry:
 
-- **Header band arcs.** Each page header band carries concentric quarter-arcs hinged on its top-right corner. A single radial gradient draws them. The rings run from the outside in: `--id-art`, paper, `--id-alt`, then the band color at the center. The arc is 280px wide. It is 200px at 1100px and below, and 96px at 860px and below, so the arcs never sit under the headline.
+- **Header band shapes.** Each identity has a shape as well as a color, so color alone never identifies a page. Speaking has concentric quarter arcs, writing has stripes at 45 degrees, teaching has steps, and research has points. The shape sits in a square on the top-right corner of the header band and is drawn on a 3 by 3 grid. The tiers run from the outside in: `--id-art`, paper, `--id-alt`. The research points are the exception, because their grid is `--id-alt`. The square is 280px wide. It is 200px at 1100px and below, and 96px at 860px and below, so the shape never sits under the headline. A band shorter than the square clips the shape at its bottom edge. On `/about` the square fits the gutter beside the photo and is hidden from 861px to 1215px.
 - **Hero collage.** The headshot sits in a grid of blocks on the sun field with a quarter circle, a half circle, and a circle.
 - **Testimonial avatar.** The initials sit in a 40px circle in the card's identity color.
 - **Logo.** The coral block is a quarter round.
@@ -333,7 +333,7 @@ The nav bar is paper, at least 64px tall, with a 3px ink rule beneath it. The wo
 
 ### Page header band
 
-`.cb-band` is the header for every interior page. It takes its background and text color from `--id-bg` and `--id-fg` and carries the corner arcs described under Shapes. `.cb-kicker` is the small uppercase chip above the headline. It reads `--id-chip-bg` and `--id-chip-fg`, so it is legible on every band color.
+`.cb-band` is the header for every interior page. It takes its background and text color from `--id-bg` and `--id-fg` and carries the identity shape described under Shapes. `.cb-kicker` is the small uppercase chip above the headline. It reads `--id-chip-bg` and `--id-chip-fg`, so it is legible on every band color.
 
 ### Buttons
 
