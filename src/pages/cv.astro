@@ -417,7 +417,7 @@ function fmtDate(d: Date) {
   .prose a { color: var(--accent); }
 
   .entries { list-style: none; display: grid; gap: 10px; }
-  .entries li {
+  .entries > li {
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: 16px;
@@ -504,7 +504,7 @@ function fmtDate(d: Date) {
   @media (max-width: 720px) {
     .cv-header { flex-direction: column; align-items: flex-start; }
     .cv-header h1 { font-size: 30px; }
-    .entries li { grid-template-columns: 1fr; gap: 2px; }
+    .entries > li { grid-template-columns: 1fr; gap: 2px; }
     .entries .years { font-size: 12px; color: var(--muted); }
   }
 
