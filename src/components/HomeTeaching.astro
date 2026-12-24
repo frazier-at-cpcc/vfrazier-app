@@ -4,7 +4,7 @@ import SectionHead from './SectionHead.astro';
 import InstitutionCard from './InstitutionCard.astro';
 
 // Intentional curation: the home page shows only courses flagged `current: true`
-// (what Frazier is teaching now), so it is deliberately a subset of the full
+// (this term or the next one), so it is deliberately a subset of the full
 // course history rendered on /cv and /teaching. Same source (the `courses`
 // collection) — the difference is the `current` filter, not drift.
 const allCurrent = (await getCollection('courses', ({ data }) => data.current));
@@ -49,6 +49,6 @@ const tones = ['ink', 'white', 'violet'] as const;
 <style>
   .section { padding: var(--space-section) 0; background: var(--teal); color: var(--ink); }
   .inner { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-page-x); }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; }
   @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
 </style>

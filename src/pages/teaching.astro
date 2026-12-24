@@ -9,14 +9,14 @@ const grouped = all.reduce<Record<string, typeof all>>((acc, c) => {
   return acc;
 }, {});
 
-const institutionsOrder = ['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake Tech', 'Wayne CC', 'East Carolina University', 'Point University'];
+const institutionsOrder = ['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake Tech', 'Wayne CC', 'Lenoir CC', 'East Carolina University', 'Point University'];
 ---
 <BaseLayout title="Teaching — Frazier Smith" current="teaching">
   <header class="page-header cb-band">
     <div class="container">
       <span class="cb-kicker">Teaching</span>
       <h1>Teaching across IT disciplines.</h1>
-      <p class="lede">From foundational Linux to graduate cloud computing for analytics — what I'm currently teaching and what I've taught recently.</p>
+      <p class="lede">From foundational Linux to graduate cloud computing for analytics — what I teach next and what I've taught recently.</p>
     </div>
   </header>
 
@@ -29,10 +29,9 @@ const institutionsOrder = ['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake
             <li>
               <div class="head">
                 <strong>{/\d/.test(c.data.code) ? `${c.data.code} · ` : ''}{c.data.title}</strong>
-                {c.data.current && <span class="pill">Currently teaching</span>}
                 <span class="level">{c.data.level}</span>
               </div>
-              <p class="desc">{c.data.description}</p>
+              {c.data.description && <p class="desc">{c.data.description}</p>}
               <div class="meta">
                 <span>{c.data.lastTaught.startsWith('Scheduled') ? c.data.lastTaught : `Last taught: ${c.data.lastTaught}`}</span>
                 {c.data.syllabusUrl && <a href={c.data.syllabusUrl}>Syllabus →</a>}
@@ -70,7 +69,6 @@ const institutionsOrder = ['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake
   h2 { font-size: 24px; margin: 0 0 18px; font-weight: 800; letter-spacing: -.02em; }
   .courses { list-style: none; display: grid; gap: 20px; }
   .head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
-  .pill { background: var(--teal); color: var(--ink); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: var(--radius-pill); letter-spacing: .08em; text-transform: uppercase; }
   .level { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
   .desc { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin-top: 6px; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 600; }

@@ -14,7 +14,7 @@ const groupedCourses = courses.reduce<Record<string, typeof courses>>((acc, c) =
   (acc[c.data.institution] ||= []).push(c);
   return acc;
 }, {});
-const institutionsOrder = ['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake Tech', 'Wayne CC', 'East Carolina University', 'Point University'];
+const institutionsOrder = ['Central Piedmont', 'UNC Charlotte', 'Wingate', 'Wake Tech', 'Wayne CC', 'Lenoir CC', 'East Carolina University', 'Point University'];
 
 const currentRoles = [
   { years: 'July 2025 – present', title: 'Department Chair: Cloud and Networking, IT Support, and Cybersecurity', org: 'Central Piedmont Community College' },
@@ -187,7 +187,7 @@ function fmtDate(d: Date) {
               <li>
                 <span class="code">{/\d/.test(c.data.code) ? c.data.code : c.data.level}</span>
                 {' · '}{c.data.title}
-                {c.data.current && <span class="pill">Currently teaching</span>}
+                {c.data.lastTaught.startsWith('Scheduled for ') && ` · ${c.data.lastTaught.replace('Scheduled for ', '')}`}
               </li>
             ))}
           </ul>
