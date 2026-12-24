@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Business cards for Avery 28878</title>
+<style>
+  @font-face {
+    font-family: 'Archivo Variable'; font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+    src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+  }
+  @font-face {
+    font-family: 'Inter Variable'; font-weight: 100 900; font-display: block;
+    src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  }
+  /* Palette mirrors src/styles/tokens.css. Shapes mirror .cb-band::before in src/styles/global.css. */
+  :root {
+    --violet: #5b21b6; --sun: #ffd60a; --coral: #ff7a59; --teal: #3ccfa9;
+    --ink: #15110d; --paper: #f6f1e8; --white: #fff;
+  }
+  @page { size: 8.5in 11in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter Variable', sans-serif; font-feature-settings: 'cv11', 'ss01'; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /*
+   * Avery 28878: US Letter, 10 cards of 3.5in x 2in in 2 columns x 5 rows, 0.5in top and bottom margins,
+   * 0.75in side margins, no gutters. Cards on the edge of the grid extend their color 1/16in past the
+   * trim (--l, --r, --t, --b), so a small printer shift leaves no white sliver.
+   */
+  .sheet { width: 8.5in; height: 11in; padding: .5in .75in; break-after: page; overflow: hidden; }
+  .sheet:last-of-type { break-after: auto; }
+  .grid { display: grid; grid-template-columns: repeat(2, 3.5in); grid-auto-rows: 2in; }
+  .card { position: relative; --l: 0in; --r: 0in; --t: 0in; --b: 0in; }
+  .card:nth-child(odd) { --l: .0625in; }
+  .card:nth-child(even) { --r: .0625in; }
+  .card:nth-child(-n+2) { --t: .0625in; }
+  .card:nth-child(n+9) { --b: .0625in; }
+  .card > * { position: absolute; }
+
+  /* Front: the violet speaking band */
+  .field { inset: calc(var(--t) * -1) calc(var(--r) * -1) calc(var(--b) * -1) calc(var(--l) * -1); background: var(--violet); }
+  .front { color: var(--white); }
+  .front .art { --arc: .94in; top: 0; right: 0; }
+  .name { left: .2in; top: .2in; font: 900 19pt/1 'Archivo Variable'; font-stretch: 112%; letter-spacing: -.025em; }
+  .role { left: .2in; top: .93in; font-size: 7.25pt; line-height: 1.4; font-weight: 500; }
+  .role b { font-weight: 800; }
+  .contact { left: .2in; right: .2in; bottom: .19in; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8pt; line-height: 1.45; font-weight: 650; }
+  .site { background: var(--sun); color: var(--ink); font-weight: 800; font-size: 8.5pt; line-height: 1; padding: 5pt 7pt; }
+
+  /* Back: one tile per identity, then the QR code. The order keeps each shape off a tile of its own color. */
+  .tile { width: 1in; height: 1in; }
+  .tile i { position: absolute; background: var(--bg); }
+  .tile .art { position: absolute; top: 0; right: 0; }
+  .tile b { position: absolute; left: .09in; bottom: .08in; font: 800 7.75pt/1 'Archivo Variable'; font-stretch: 112%; letter-spacing: -.01em; }
+  .speaking { left: 0; top: 0; --bg: var(--violet); color: var(--white); }
+  .teaching { left: 1in; top: 0; --bg: var(--teal); }
+  .research { left: 0; top: 1in; --bg: var(--sun); }
+  .writing { left: 1in; top: 1in; --bg: var(--coral); }
+  .speaking i { inset: calc(var(--t) * -1) 0 0 calc(var(--l) * -1); }
+  .teaching i { inset: calc(var(--t) * -1) 0 0 0; }
+  .research i { inset: 0 0 calc(var(--b) * -1) calc(var(--l) * -1); }
+  .writing i { inset: 0 0 calc(var(--b) * -1) 0; }
+  .panel { inset: calc(var(--t) * -1) calc(var(--r) * -1) calc(var(--b) * -1) 2in; background: var(--ink); }
+  .qr { left: 2.2in; top: .25in; width: 1.1in; height: 1.1in; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .url { left: 2in; width: 1.5in; bottom: .28in; text-align: center; font: 850 10.5pt/1 'Archivo Variable'; font-stretch: 112%; letter-spacing: -.015em; color: var(--paper); }
+
+  .art { --arc: .66in; width: var(--arc); height: var(--arc); }
+  .art svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+  <section class="sheet"><div class="grid" id="fronts"></div></section>
+  <!-- Every back is identical, so the column flip in duplex printing is safe. -->
+  <section class="sheet"><div class="grid" id="backs"></div></section>
+
+  <template id="front-card">
+    <div class="card front">
+      <div class="field"></div>
+      <div class="art"><svg viewBox="0 0 3 3"><path fill="#ffd60a" d="M0 0h3v3A3 3 0 0 1 0 0"/><path fill="#f6f1e8" d="M1 0h2v2A2 2 0 0 1 1 0"/><path fill="#ff7a59" d="M2 0h1v1A1 1 0 0 1 2 0"/></svg></div>
+      <div class="name">Dr. Frazier A.<br />Smith</div>
+      <div class="role"><b>Department Chair</b><br />Cloud and Networking, IT Support, and Cybersecurity<br />Central Piedmont Community College</div>
+      <div class="contact"><div>frazier@vfrazier.app<br />704-860-5855</div><div class="site">vfrazier.app</div></div>
+    </div>
+  </template>
+
+  <template id="back-card">
+    <div class="card back">
+      <div class="tile speaking"><i></i><div class="art"><svg viewBox="0 0 3 3"><path fill="#ffd60a" d="M0 0h3v3A3 3 0 0 1 0 0"/><path fill="#f6f1e8" d="M1 0h2v2A2 2 0 0 1 1 0"/><path fill="#ff7a59" d="M2 0h1v1A1 1 0 0 1 2 0"/></svg></div><b>Speaking</b></div>
+      <div class="tile teaching"><i></i><div class="art"><svg viewBox="0 0 3 3"><path fill="#ffd60a" d="M0 0h3v1H0z"/><path fill="#f6f1e8" d="M1 1h2v1H1z"/><path fill="#5b21b6" d="M2 2h1v1H2z"/></svg></div><b>Teaching</b></div>
+      <div class="tile research"><i></i><div class="art"><svg viewBox="0 0 3 3"><g fill="#5b21b6"><circle cx=".5" cy=".5" r=".36"/><circle cx="1.5" cy=".5" r=".36"/><circle cx="2.5" cy=".5" r=".36"/><circle cx=".5" cy="1.5" r=".36"/><circle cx="2.5" cy="1.5" r=".36"/><circle cx=".5" cy="2.5" r=".36"/><circle cx="1.5" cy="2.5" r=".36"/></g><circle fill="#ff7a59" cx="1.5" cy="1.5" r=".36"/><circle fill="#f6f1e8" cx="2.5" cy="2.5" r=".36"/></svg></div><b>Research</b></div>
+      <div class="tile writing"><i></i><div class="art"><svg viewBox="0 0 3 3"><path fill="#5b21b6" d="M0 0h3v3z"/><path fill="#f6f1e8" d="M1 0h2v2z"/><path fill="#ffd60a" d="M2 0h1v1z"/></svg></div><b>Writing</b></div>
+      <div class="panel"></div>
+      <!-- Encodes https://vfrazier.app, error correction M. Regenerate: npx qrcode "https://vfrazier.app" -t svg -e M -->
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for vfrazier.app"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#15110d" d="M4 4.5h7m4 0h1m4 0h1m1 0h7M4 5.5h1m5 0h1m4 0h2m2 0h1m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m4 0h2m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h5m2 0h1m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h4M4 12.5h1m1 0h5m2 0h1m1 0h1m1 0h4m1 0h5M4 13.5h1m3 0h1m2 0h5m2 0h1m1 0h1m2 0h1m3 0h1M5 14.5h3m1 0h3m7 0h4m1 0h2m1 0h2M7 15.5h1m1 0h1m1 0h2m2 0h1m3 0h2m2 0h1m4 0h1M4 16.5h1m3 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h4m1 0h3M4 17.5h3m1 0h1m4 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1M4 18.5h1m1 0h1m2 0h2m1 0h2m3 0h4m1 0h4m1 0h2M4 19.5h1m4 0h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h2m3 0h1M4 20.5h1m2 0h1m1 0h2m5 0h1m1 0h1m1 0h5m1 0h1M12 21.5h1m1 0h1m4 0h2m3 0h2M4 22.5h7m4 0h2m3 0h1m1 0h1m1 0h1m1 0h3M4 23.5h1m5 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h2m2 0h1M4 24.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h6m1 0h3M4 25.5h1m1 0h3m1 0h1m1 0h2m2 0h7m1 0h5M4 26.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h4m4 0h2m1 0h1M4 27.5h1m5 0h1m2 0h2m1 0h2m2 0h1m1 0h4m2 0h1M4 28.5h7m1 0h1m1 0h1m1 0h1m1 0h1m2 0h8"/></svg></div>
+      <div class="url">vfrazier.app</div>
+    </div>
+  </template>
+
+  <script>
+    for (const [card, grid] of [['front-card', 'fronts'], ['back-card', 'backs']])
+      for (let i = 0; i < 10; i++) document.getElementById(grid).append(document.getElementById(card).content.cloneNode(true));
+  </script>
+</body>
+</html>
