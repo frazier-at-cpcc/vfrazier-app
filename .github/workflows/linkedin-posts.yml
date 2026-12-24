@@ -1,0 +1,40 @@
+name: Refresh LinkedIn posts
+# Scrapes the newest public LinkedIn posts into src/content/linkedin-posts and
+# commits them to main, which redeploys the site. Needs the LINKEDIN_LI_AT
+# secret (the li_at session cookie). If a run fails, the posts already on the
+# site stay as they are.
+on:
+  schedule:
+    # Every third day. Cron has no true 72-hour interval, so the gap is shorter
+    # across a month boundary.
+    - cron: '17 9 */3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: linkedin-posts
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/fetch-linkedin.mjs
+        env:
+          LINKEDIN_LI_AT: ${{ secrets.LINKEDIN_LI_AT }}
+      - name: Check the site still builds
+        run: npm run build
+      - name: Commit changed posts
+        run: |
+          git add src/content/linkedin-posts src/assets/linkedin
+          if git diff --cached --quiet; then
+            echo "No new posts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh LinkedIn posts"
+          git push
