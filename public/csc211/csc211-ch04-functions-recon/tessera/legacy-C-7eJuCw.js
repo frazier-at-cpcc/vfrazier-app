@@ -1,1 +1,0 @@
-import{J as e}from"./index-nomXBYnw.js";e();
