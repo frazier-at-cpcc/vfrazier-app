@@ -1,1 +1,0 @@
-import{J as e}from"./index-BypGVJ_p.js";e();

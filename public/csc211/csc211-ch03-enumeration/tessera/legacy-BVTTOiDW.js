@@ -1,0 +1,1 @@
+import{J as e}from"./index-D3XCDF1a.js";e();
