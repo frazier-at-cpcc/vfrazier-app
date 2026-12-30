@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" width="860" height="280" role="img" aria-labelledby="t-tcp d-tcp">
+  <title id="t-tcp">TCP Connect Handshake Outcomes Mapped to Python Exceptions</title>
+  <desc id="d-tcp">Three panels comparing Open port (SYN, SYN-ACK, ACK returns cleanly), Closed port (SYN, RST-ACK raises ConnectionRefusedError), and Filtered port (SYN, no reply raises TimeoutError).</desc>
+  <defs>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14365d"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e6f43"/>
+    </marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="280" fill="#ffffff" rx="8"/>
+  <text x="430" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#14365d">
+    RFC 9293 TCP Connect Outcomes → Python socket Exceptions
+  </text>
+
+  <!-- Panel 1: OPEN -->
+  <rect x="24" y="48" width="256" height="214" rx="8" fill="#eef9f2" stroke="#1e6f43" stroke-width="2"/>
+  <text x="152" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#14532d">[OPEN] Port</text>
+  <text x="74" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#102a43">Client</text>
+  <text x="230" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#102a43">Target</text>
+  <line x1="74" y1="102" x2="74" y2="210" stroke="#627d98" stroke-width="1.8"/>
+  <line x1="230" y1="102" x2="230" y2="210" stroke="#627d98" stroke-width="1.8"/>
+  <line x1="74" y1="118" x2="228" y2="132" stroke="#14365d" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="152" y="117" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#14365d">1. SYN</text>
+  <line x1="230" y1="146" x2="76" y2="160" stroke="#1e6f43" stroke-width="2" marker-end="url(#a-green)"/>
+  <text x="152" y="145" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#1e6f43">2. SYN-ACK</text>
+  <line x1="74" y1="176" x2="228" y2="190" stroke="#14365d" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="152" y="175" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#14365d">3. ACK (then FIN)</text>
+  <rect x="38" y="218" width="228" height="32" rx="4" fill="#1e6f43"/>
+  <text x="152" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">connect() succeeds (no error)</text>
+
+  <!-- Panel 2: CLOSED -->
+  <rect x="302" y="48" width="256" height="214" rx="8" fill="#fff7e6" stroke="#b45309" stroke-width="2"/>
+  <text x="430" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#92400e">[CLOSED] Port</text>
+  <text x="352" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#102a43">Client</text>
+  <text x="508" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#102a43">Target</text>
+  <line x1="352" y1="102" x2="352" y2="210" stroke="#627d98" stroke-width="1.8"/>
+  <line x1="508" y1="102" x2="508" y2="210" stroke="#627d98" stroke-width="1.8"/>
+  <line x1="352" y1="126" x2="506" y2="142" stroke="#14365d" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="430" y="125" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#14365d">1. SYN</text>
+  <line x1="508" y1="166" x2="354" y2="182" stroke="#b45309" stroke-width="2" marker-end="url(#a-amber)"/>
+  <text x="430" y="165" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#b45309">2. RST-ACK (fast reply)</text>
+  <rect x="316" y="218" width="228" height="32" rx="4" fill="#b45309"/>
+  <text x="430" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">ConnectionRefusedError</text>
+
+  <!-- Panel 3: FILTERED -->
+  <rect x="580" y="48" width="256" height="214" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="2"/>
+  <text x="708" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#7f1d1d">[FILTERED] Port</text>
+  <text x="630" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#102a43">Client</text>
+  <text x="786" y="96" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#102a43">Firewall / Host</text>
+  <line x1="630" y1="102" x2="630" y2="210" stroke="#627d98" stroke-width="1.8"/>
+  <line x1="786" y1="102" x2="786" y2="210" stroke="#627d98" stroke-width="1.8"/>
+  <line x1="630" y1="128" x2="762" y2="142" stroke="#14365d" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="702" y="126" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#14365d">1. SYN</text>
+  <text x="774" y="150" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#991b1b">✕</text>
+  <text x="708" y="182" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-style="italic" fill="#7f1d1d">Packet silently dropped</text>
+  <text x="708" y="198" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#7f1d1d">(Windows Defender default)</text>
+  <rect x="594" y="218" width="228" height="32" rx="4" fill="#991b1b"/>
+  <text x="708" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">TimeoutError (settimeout)</text>
+</svg>
