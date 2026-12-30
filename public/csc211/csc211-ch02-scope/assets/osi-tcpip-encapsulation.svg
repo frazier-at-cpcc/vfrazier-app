@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 365" width="860" height="365" role="img" aria-labelledby="t-osi d-osi">
+  <title id="t-osi">OSI 7-Layer Model Mapped to TCP/IP 4-Layer Model and CSC 211</title>
+  <desc id="d-osi">Side-by-side table diagram mapping the 7 OSI layers to the 4 TCP/IP layers, Protocol Data Units, key addressing, and CSC 211 weeks.</desc>
+  <rect x="0" y="0" width="860" height="365" fill="#ffffff" rx="8"/>
+  <text x="430" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#14365d">
+    OSI 7-Layer Model vs. TCP/IP 4-Layer Model (RFC 1122)
+  </text>
+
+  <!-- Column headers -->
+  <rect x="30" y="48" width="190" height="30" rx="4" fill="#14365d"/>
+  <text x="125" y="68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">OSI Layer</text>
+  <rect x="230" y="48" width="190" height="30" rx="4" fill="#14365d"/>
+  <text x="325" y="68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">TCP/IP Layer</text>
+  <rect x="430" y="48" width="120" height="30" rx="4" fill="#14365d"/>
+  <text x="490" y="68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">PDU Name</text>
+  <rect x="560" y="48" width="270" height="30" rx="4" fill="#14365d"/>
+  <text x="695" y="68" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">Protocols / CSC 211 Focus</text>
+
+  <!-- Application group (OSI 7,6,5 -> TCP/IP App) -->
+  <rect x="30" y="84" width="190" height="34" rx="3" fill="#e6f0fa" stroke="#627d98" stroke-width="1.2"/>
+  <text x="125" y="106" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#102a43">7. Application</text>
+  <rect x="30" y="120" width="190" height="34" rx="3" fill="#e6f0fa" stroke="#627d98" stroke-width="1.2"/>
+  <text x="125" y="142" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#102a43">6. Presentation</text>
+  <rect x="30" y="156" width="190" height="34" rx="3" fill="#e6f0fa" stroke="#627d98" stroke-width="1.2"/>
+  <text x="125" y="178" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#102a43">5. Session</text>
+  <rect x="230" y="84" width="190" height="106" rx="4" fill="#d9e8f6" stroke="#14365d" stroke-width="1.8"/>
+  <text x="325" y="133" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#14365d">Application</text>
+  <text x="325" y="152" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#334e68">HTTP, SSH, FTP, TLS, DNS</text>
+  <rect x="430" y="84" width="120" height="106" rx="4" fill="#f4f7fa" stroke="#9fb3c8" stroke-width="1.2"/>
+  <text x="490" y="142" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#102a43">Data</text>
+  <rect x="560" y="84" width="270" height="106" rx="4" fill="#f4f7fa" stroke="#9fb3c8" stroke-width="1.2"/>
+  <text x="695" y="128" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#102a43">Logs, banners, UTF-8/Base64,</text>
+  <text x="695" y="145" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#102a43">TLS certs, anon FTP checks</text>
+  <text x="695" y="164" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#14365d">CSC 211: Weeks 5, 6 &amp; 7</text>
+
+  <!-- Transport (OSI 4) -->
+  <rect x="30" y="196" width="190" height="40" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <text x="125" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#78350f">4. Transport</text>
+  <rect x="230" y="196" width="190" height="40" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="1.8"/>
+  <text x="325" y="221" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#78350f">Transport</text>
+  <rect x="430" y="196" width="120" height="40" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="490" y="220" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">Segment / Dgram</text>
+  <rect x="560" y="196" width="270" height="40" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="695" y="213" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#78350f">TCP/UDP ports (RFC 6335), 3-way handshake</text>
+  <text x="695" y="229" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#92400e">CSC 211: Weeks 2, 6 &amp; 7</text>
+
+  <!-- Network (OSI 3) -->
+  <rect x="30" y="242" width="190" height="40" rx="3" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.2"/>
+  <text x="125" y="267" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#234e52">3. Network</text>
+  <rect x="230" y="242" width="190" height="40" rx="4" fill="#b2f5ea" stroke="#2c7a7b" stroke-width="1.8"/>
+  <text x="325" y="267" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#234e52">Internet</text>
+  <rect x="430" y="242" width="120" height="40" rx="4" fill="#f0fff4" stroke="#2c7a7b" stroke-width="1.2"/>
+  <text x="490" y="267" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#234e52">Packet</text>
+  <rect x="560" y="242" width="270" height="40" rx="4" fill="#f0fff4" stroke="#2c7a7b" stroke-width="1.2"/>
+  <text x="695" y="259" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#234e52">IPv4/IPv6, CIDR, Routers, ICMP</text>
+  <text x="695" y="275" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#234e52">CSC 211: Weeks 2 &amp; 3</text>
+
+  <!-- Data Link + Physical (OSI 2, 1 -> Link) -->
+  <rect x="30" y="288" width="190" height="30" rx="3" fill="#edf2f7" stroke="#4a5568" stroke-width="1.2"/>
+  <text x="125" y="308" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1a202c">2. Data Link</text>
+  <rect x="30" y="320" width="190" height="30" rx="3" fill="#edf2f7" stroke="#4a5568" stroke-width="1.2"/>
+  <text x="125" y="340" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1a202c">1. Physical</text>
+  <rect x="230" y="288" width="190" height="62" rx="4" fill="#e2e8f0" stroke="#334e68" stroke-width="1.8"/>
+  <text x="325" y="316" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#102a43">Link / Net Access</text>
+  <text x="325" y="334" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#334e68">Ethernet, Wi-Fi, ARP</text>
+  <rect x="430" y="288" width="120" height="62" rx="4" fill="#f7fafc" stroke="#4a5568" stroke-width="1.2"/>
+  <text x="490" y="314" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#1a202c">Frame (L2)</text>
+  <text x="490" y="334" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#1a202c">Bits (L1)</text>
+  <rect x="560" y="288" width="270" height="62" rx="4" fill="#f7fafc" stroke="#4a5568" stroke-width="1.2"/>
+  <text x="695" y="312" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#1a202c">MAC addresses, Switches, NICs, dummy0</text>
+  <text x="695" y="331" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="bold" fill="#334e68">CSC 211: Weeks 1, 3 &amp; 4</text>
+</svg>

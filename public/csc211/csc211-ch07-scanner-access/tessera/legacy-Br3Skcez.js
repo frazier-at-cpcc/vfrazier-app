@@ -1,0 +1,1 @@
+import{Q as e}from"./index-BG9b5l-P.js";e();

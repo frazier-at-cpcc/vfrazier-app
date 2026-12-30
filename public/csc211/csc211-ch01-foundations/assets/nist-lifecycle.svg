@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">NIST SP 800-115 Penetration Testing Lifecycle and CSC 211 Scope</title>
+  <desc id="desc">Four-phase diagram showing Planning, Discovery, Attack (deferred to CSC 212), and continuous Reporting underneath all phases.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14365d"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#486581"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="860" height="300" fill="#ffffff" rx="8"/>
+  <text x="430" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#14365d">
+    NIST SP 800-115 (Section 5.2) Lifecycle Mapped to CSC 211
+  </text>
+
+  <!-- Feedback loop label sits cleanly ABOVE the curve -->
+  <text x="452" y="57" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#486581">
+    New access feeds additional Discovery
+  </text>
+  <path d="M 564 90 C 564 64, 341 64, 341 88" fill="none" stroke="#486581" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-muted)"/>
+
+  <!-- Phase 1: Planning -->
+  <rect x="30" y="92" width="180" height="108" rx="8" fill="#e6f0fa" stroke="#14365d" stroke-width="2.5"/>
+  <text x="120" y="120" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#14365d">1. PLANNING</text>
+  <text x="120" y="141" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#102a43">Written auth, scope,</text>
+  <text x="120" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#102a43">Rules of Engagement</text>
+  <rect x="52" y="170" width="136" height="20" rx="4" fill="#14365d"/>
+  <text x="120" y="184" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">CSC 211: Weeks 1–2</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="210" y1="146" x2="242" y2="146" stroke="#14365d" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase 2: Discovery -->
+  <rect x="246" y="92" width="190" height="108" rx="8" fill="#e6f0fa" stroke="#14365d" stroke-width="2.5"/>
+  <text x="341" y="120" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#14365d">2. DISCOVERY</text>
+  <text x="341" y="141" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#102a43">Recon, enumeration,</text>
+  <text x="341" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#102a43">port/log/config audits</text>
+  <rect x="270" y="170" width="142" height="20" rx="4" fill="#14365d"/>
+  <text x="341" y="184" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">CSC 211: Weeks 3–7</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="436" y1="146" x2="468" y2="146" stroke="#486581" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrow-muted)"/>
+
+  <!-- Phase 3: Attack (dashed boundary) -->
+  <rect x="472" y="92" width="185" height="108" rx="8" fill="#f7f7f7" stroke="#627d98" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <text x="564" y="120" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#334e68">3. ATTACK</text>
+  <text x="564" y="141" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#486581">Exploitation, shells,</text>
+  <text x="564" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#486581">post-exploit, cracking</text>
+  <rect x="492" y="170" width="145" height="20" rx="4" fill="#627d98"/>
+  <text x="564" y="184" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Mostly CSC 212</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="657" y1="146" x2="689" y2="146" stroke="#14365d" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase 4: Reporting -->
+  <rect x="693" y="92" width="137" height="108" rx="8" fill="#fef3c7" stroke="#92400e" stroke-width="2.5"/>
+  <text x="761" y="120" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#78350f">4. REPORTING</text>
+  <text x="761" y="141" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#78350f">Findings, impact,</text>
+  <text x="761" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#78350f">remediation</text>
+  <rect x="708" y="170" width="106" height="20" rx="4" fill="#92400e"/>
+  <text x="761" y="184" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Wks 4, 5, 7 &amp; 8</text>
+
+  <!-- Continuous Reporting Bar -->
+  <rect x="30" y="226" width="800" height="46" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+  <text x="430" y="246" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#78350f">
+    CONTINUOUS DOCUMENTATION &amp; EVIDENCE INTEGRITY (ALL PHASES)
+  </text>
+  <text x="430" y="263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#78350f">
+    Timestamps  •  Exact commands  •  Raw tool outputs  •  SHA-256 digests  •  Scope checks
+  </text>
+</svg>
